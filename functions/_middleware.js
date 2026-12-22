@@ -1,4 +1,27 @@
 export async function onRequest(context) {
+  const url = new URL(context.request.url);
+  const method = context.request.method;
+
+  // Redirect 301 canônico em salto único: www -> apex e remove trailing slash (exceto raiz "/")
+  if (method === "GET" || method === "HEAD") {
+    const isWwwProd = url.hostname === "www.sonusproaudio.com.br";
+    const hasTrailingSlash = url.pathname.length > 1 && url.pathname.endsWith("/");
+
+    if (isWwwProd || hasTrailingSlash) {
+      const targetUrl = new URL(url.toString());
+      if (isWwwProd) {
+        targetUrl.hostname = "sonusproaudio.com.br";
+        targetUrl.protocol = "https:";
+      }
+      if (hasTrailingSlash) {
+        targetUrl.pathname = targetUrl.pathname.replace(/\/+$/, "") || "/";
+      }
+      if (targetUrl.toString() !== url.toString()) {
+        return Response.redirect(targetUrl.toString(), 301);
+      }
+    }
+  }
+
   // Passa a requisição adiante para pegar a resposta original (o HTML pré-renderizado ou outro asset)
   const response = await context.next();
 
@@ -8,7 +31,6 @@ export async function onRequest(context) {
     return response;
   }
 
-  const url = new URL(context.request.url);
   const cleanPath = url.pathname.length > 1 ? url.pathname.replace(/\/+$/, "") : "/";
 
   // Rotas já pré-renderizadas no build pelo scripts/prerender.js (já possuem <SEO /> completo e exato)
@@ -101,23 +123,31 @@ export async function onRequest(context) {
 
     const projectId = cleanPath.split("/")[2];
     try {
-      // Fazemos o fetch na API pública do Firestore sem precisar do SDK pesado do Firebase
-      const res = await fetch("https://firestore.googleapis.com/v1/projects/sonus-site-ae590/databases/(default)/documents/projects");
-      if (res.ok) {
+      // Fazemos o fetch na API pública do Firestore com paginação sem precisar do SDK pesado do Firebase
+      const baseUrl = "https://firestore.googleapis.com/v1/projects/sonus-site-ae590/databases/(default)/documents/projects";
+      let pageToken = "";
+      let projectDoc = null;
+
+      do {
+        const apiUrl = `${baseUrl}?pageSize=100${pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : ""}`;
+        const res = await fetch(apiUrl);
+        if (!res.ok) break;
         const json = await res.json();
         const docs = json.documents || [];
-        const projectDoc = docs.find((d) => {
-          const idVal = d.fields.id?.integerValue || d.fields.id?.stringValue;
+        projectDoc = docs.find((d) => {
+          const idVal = d.fields?.id?.integerValue || d.fields?.id?.stringValue;
           return idVal == projectId;
-        });
+        }) || null;
+        if (projectDoc) break;
+        pageToken = json.nextPageToken || "";
+      } while (pageToken);
 
-        if (projectDoc) {
-          meta = {
-            title: `${projectDoc.fields.title?.stringValue || "Projeto"} | Portfólio Sonus`,
-            desc: (projectDoc.fields.description?.stringValue || "Conheça mais este incrível projeto audiovisual realizado pela Sonus.").substring(0, 155) + "...",
-            img: projectDoc.fields.image?.stringValue || "/pato-branco.webp",
-          };
-        }
+      if (projectDoc) {
+        meta = {
+          title: `${projectDoc.fields.title?.stringValue || "Projeto"} | Portfólio Sonus`,
+          desc: (projectDoc.fields.description?.stringValue || "Conheça mais este incrível projeto audiovisual realizado pela Sonus.").substring(0, 155) + "...",
+          img: projectDoc.fields.image?.stringValue || "/pato-branco.webp",
+        };
       }
     } catch (e) {
       // Falha silenciosa: não sobrescreve

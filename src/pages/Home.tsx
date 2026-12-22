@@ -115,7 +115,7 @@ export function Home() {
       <SEO 
         title="Sonus Pro AV | Integração de Áudio e Vídeo para Ambientes Profissionais" 
         description="Projetamos e instalamos sistemas de som, videoconferência e automação. Transformamos auditórios, salas de reunião e plenários em espaços fáceis de usar e totalmente integrados à rede da empresa." 
-        url={SITE_URL}
+        url={`${SITE_URL}/`}
         schema={buildGraph(
           {
             "@type": "Service",

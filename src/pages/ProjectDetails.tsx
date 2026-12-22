@@ -1,7 +1,7 @@
 import { useParams, Link } from "react-router-dom"
 import { FadeIn } from "@/components/ui/FadeIn"
-import { ArrowLeft, ChevronLeft, ChevronRight, AlertCircle, CheckCircle2 } from "lucide-react"
-import { getProjects, getCachedProjects, type Project } from "@/lib/publicStorage"
+import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, AlertCircle, CheckCircle2 } from "lucide-react"
+import { getProjects, getCachedProjects, optimizeImageUrl, type Project } from "@/lib/publicStorage"
 import { motion, AnimatePresence } from "framer-motion"
 import { useState, useEffect, useRef } from "react"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -17,6 +17,7 @@ export function ProjectDetails() {
     return cached ? cached.find(p => p.id === Number(id)) || null : null
   })
   const [loading, setLoading] = useState(!getCachedProjects())
+  const [allProjects, setAllProjects] = useState<Project[]>(() => getCachedProjects() || [])
   const [currentImgIndex, setCurrentImgIndex] = useState(0)
 
   const [touchStart, setTouchStart] = useState<number | null>(null)
@@ -49,7 +50,9 @@ export function ProjectDetails() {
   }
 
   useEffect(() => {
+    setCurrentImgIndex(0)
     getProjects().then(projects => {
+      setAllProjects(projects)
       setProject(projects.find(p => p.id === Number(id)) || null)
       setLoading(false)
     }).catch(() => {
@@ -107,6 +110,13 @@ export function ProjectDetails() {
       </div>
     )
   }
+
+  const relatedProjects = (() => {
+    const others = allProjects.filter(p => !p.isHidden && p.id !== project.id)
+    const sameCategory = others.filter(p => p.category === project.category)
+    const differentCategory = others.filter(p => p.category !== project.category)
+    return [...sameCategory, ...differentCategory].slice(0, 3)
+  })()
 
   const articleSchema = project
     ? buildGraph(
@@ -292,6 +302,56 @@ export function ProjectDetails() {
             </div>
           </FadeIn>
         </article>
+
+        {relatedProjects.length > 0 && (
+          <section aria-labelledby="related-projects-heading" className="mt-16 pt-12 border-t border-black/10 dark:border-white/10">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+              <div>
+                <span className="text-primary text-xs font-bold uppercase tracking-widest">Portfólio Sonus</span>
+                <h2 id="related-projects-heading" className="text-2xl md:text-3xl font-bold tracking-tight text-black dark:text-white mt-1">
+                  Outros Projetos Executados
+                </h2>
+              </div>
+              <Link
+                to="/projetos"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline shrink-0"
+              >
+                Ver todo o portfólio <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {relatedProjects.map((rel) => (
+                <Link
+                  key={rel.id}
+                  to={`/projetos/${rel.id}`}
+                  className="group rounded-2xl overflow-hidden bg-white/50 dark:bg-black/40 border border-black/10 dark:border-white/10 hover:border-primary/40 transition-colors flex flex-col"
+                >
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-zinc-900">
+                    <img
+                      src={optimizeImageUrl(rel.image, 600)}
+                      alt={rel.seoAlt || rel.title}
+                      width={600}
+                      height={450}
+                      loading="lazy"
+                      decoding="async"
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="p-5 flex flex-col gap-1.5 flex-1">
+                    <span className="text-[11px] font-bold uppercase tracking-widest text-primary">
+                      {rel.category}
+                    </span>
+                    <h3 className="text-base font-bold text-black dark:text-white leading-snug group-hover:text-primary transition-colors">
+                      {rel.title}
+                    </h3>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
 
       </div>
     </div>

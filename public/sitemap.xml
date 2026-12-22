@@ -1,141 +1,310 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://sonusproaudio.com.br</loc>
+    <loc>https://sonusproaudio.com.br/</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://sonusproaudio.com.br/sobre-sonus.webp</image:loc>
+      <image:title>Sonus Pro Audio — Integração de Áudio e Vídeo Profissional</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://sonusproaudio.com.br/projetos</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://sonusproaudio.com.br/pato-branco.webp</image:loc>
+      <image:title>Portfólio de Projetos Audiovisuais Sonus Pro Audio</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://sonusproaudio.com.br/auditorios-e-teatros</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://sonusproaudio.com.br/auditorio-sonus.webp</image:loc>
+      <image:title>Engenharia Audiovisual para Auditórios e Teatros</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://sonusproaudio.com.br/plenarios-e-camaras</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://sonusproaudio.com.br/plenario-thumb.webp</image:loc>
+      <image:title>Automação Audiovisual para Plenários e Câmaras</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://sonusproaudio.com.br/igrejas-e-templos</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://sonusproaudio.com.br/interior-matriz-xanxere.webp</image:loc>
+      <image:title>Sonorização e Acústica para Igrejas e Templos</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://sonusproaudio.com.br/salas-reuniao</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://sonusproaudio.com.br/salas-corporativas.webp</image:loc>
+      <image:title>Salas de Reunião e Videoconferência Corporativa</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://sonusproaudio.com.br/bares-e-casas-noturnas</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://sonusproaudio.com.br/soundwave-bg.webp</image:loc>
+      <image:title>Sonorização Profissional para Bares e Casas Noturnas</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://sonusproaudio.com.br/educacao</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://sonusproaudio.com.br/teatro-unisep.webp</image:loc>
+      <image:title>Engenharia Audiovisual para Educação e Ensino Híbrido Q-SYS</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://sonusproaudio.com.br/podcasts</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://sonusproaudio.com.br/mixer-vu-bg.webp</image:loc>
+      <image:title>Estúdios e Salas de Podcast 100% Autônomos com Q-SYS</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://sonusproaudio.com.br/solucoes</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://sonusproaudio.com.br/qsys-tech-bg.webp</image:loc>
+      <image:title>Ecossistema de Soluções Audiovisuais Sonus Pro Audio</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://sonusproaudio.com.br/qsys</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://sonusproaudio.com.br/qsys-tech-bg.webp</image:loc>
+      <image:title>Plataforma Q-SYS — Integração AV em Rede</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://sonusproaudio.com.br/projetos/17</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-06-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/sonus-site-ae590.firebasestorage.app/o/projects%2F1779662590913-matrizitapejaradooeste.jpg?alt=media&amp;token=85ad6aff-91c9-4660-99f0-5e0747fb77a8</image:loc>
+      <image:title>Matriz de Itapejara D&apos;Oeste - PR</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://sonusproaudio.com.br/projetos/18</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-06-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/sonus-site-ae590.firebasestorage.app/o/projects%2F1781810024639-unisepexterna.webp?alt=media&amp;token=9ab99d2d-e35c-4c23-acc9-9cb0d0fb9d56</image:loc>
+      <image:title>Teatro UNISEP</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/sonus-site-ae590.firebasestorage.app/o/projects%2F1779662520044-audiotriounisep.jpg?alt=media&amp;token=d0dd2f7b-6cca-49f1-b120-ce746956cd94</image:loc>
+      <image:title>Teatro UNISEP</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/sonus-site-ae590.firebasestorage.app/o/projects%2F1781812340465-sicoobdedentropraforanoteatrounisepfb.jpg?alt=media&amp;token=e6d3cef8-9aa2-4544-a18d-958708ff5dce</image:loc>
+      <image:title>Teatro UNISEP</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/sonus-site-ae590.firebasestorage.app/o/projects%2F1781811067073-encontro01.jpg?alt=media&amp;token=3657727c-a6d7-4ee9-9df5-ea98433fec3b</image:loc>
+      <image:title>Teatro UNISEP</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://sonusproaudio.com.br/projetos/19</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-07-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/sonus-site-ae590.firebasestorage.app/o/projects%2F1779662664549-xanxere.jpg?alt=media&amp;token=f29ca65b-c6b8-4957-9f7a-0c2008a76904</image:loc>
+      <image:title>Matriz de Xanxerê - SC</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/sonus-site-ae590.firebasestorage.app/o/projects%2F1779662670479-interiormatrizxanxere.jpg?alt=media&amp;token=71ce0a0e-80f8-4b2f-8194-1c8fe847e1f0</image:loc>
+      <image:title>Matriz de Xanxerê - SC</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://sonusproaudio.com.br/projetos/20</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-06-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/sonus-site-ae590.firebasestorage.app/o/projects%2F1779662740870-auditriocesul.jpg?alt=media&amp;token=3a8cb7ab-4c1b-4b86-931b-9eaa023022cd</image:loc>
+      <image:title>Auditório Cesul</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://sonusproaudio.com.br/projetos/21</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-06-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/sonus-site-ae590.firebasestorage.app/o/projects%2F1779662797282-Acefb.jpg?alt=media&amp;token=79563854-0b50-4ac4-a56c-028f0d4cdf8a</image:loc>
+      <image:title>Auditório ACEFB</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://sonusproaudio.com.br/projetos/22</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-06-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/sonus-site-ae590.firebasestorage.app/o/projects%2F1779662923522-SonorizaoAuditrioUNOESCSite.jpg?alt=media&amp;token=d977e963-1594-4c16-855d-a054cca3ce39</image:loc>
+      <image:title>Auditório UNOESC</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/sonus-site-ae590.firebasestorage.app/o/projects%2F1779662932150-AuditrioUNOESCSMOsite.jpg?alt=media&amp;token=9ca25d1d-9e0f-470f-86a5-115a293488cc</image:loc>
+      <image:title>Auditório UNOESC</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://sonusproaudio.com.br/projetos/23</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-06-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/sonus-site-ae590.firebasestorage.app/o/projects%2F1779663042629-cresolchopinzinho.jpeg?alt=media&amp;token=3ba00ce1-eec7-48bb-9e9d-e0c5c6090754</image:loc>
+      <image:title>Centro Administrativo | Cresol Chopinzinho - PR</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/sonus-site-ae590.firebasestorage.app/o/projects%2F1779663063404-cresollideranca.jpg?alt=media&amp;token=128f2561-4638-4742-9136-e7ba43cd6246</image:loc>
+      <image:title>Centro Administrativo | Cresol Chopinzinho - PR</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://sonusproaudio.com.br/projetos/25</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-06-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/sonus-site-ae590.firebasestorage.app/o/projects%2F1779663338805-patobranco2610183.jpg?alt=media&amp;token=968a05ac-6a75-4cda-ae21-2474a4c0f7b3</image:loc>
+      <image:title>Matriz de Pato Branco - PR</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/sonus-site-ae590.firebasestorage.app/o/projects%2F1779663351257-missasepultamentofreipolicaport.jpg?alt=media&amp;token=7d03e1e0-4bde-4a0d-8318-23d3064944a4</image:loc>
+      <image:title>Matriz de Pato Branco - PR</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://sonusproaudio.com.br/projetos/26</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-06-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/sonus-site-ae590.firebasestorage.app/o/projects%2F1779663454568-matrizdeconcordia.jpg?alt=media&amp;token=f806a2f3-65d8-40f0-b8e0-92aa12c4bfd5</image:loc>
+      <image:title>Matriz de Concórdia - SC</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/sonus-site-ae590.firebasestorage.app/o/projects%2F1779663508562-concordia5.jpg?alt=media&amp;token=2004d50c-e79c-4284-95b3-cb5071a5c6c5</image:loc>
+      <image:title>Matriz de Concórdia - SC</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://sonusproaudio.com.br/projetos/28</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-06-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/sonus-site-ae590.firebasestorage.app/o/projects%2F1780178371239-IMG202605301654381.jpg?alt=media&amp;token=b2697a4f-9255-4164-9546-66235231fde8</image:loc>
+      <image:title>Auditório Sede Nacional CRESOL</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/sonus-site-ae590.firebasestorage.app/o/projects%2F1780178390126-IMG20260530165614.jpg?alt=media&amp;token=959b3b80-5d17-4b21-b0fd-64045677ee03</image:loc>
+      <image:title>Auditório Sede Nacional CRESOL</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/sonus-site-ae590.firebasestorage.app/o/projects%2F1780178402172-IMG20260530165645.jpg?alt=media&amp;token=20a22d2e-17f5-4f66-a8da-fa9a5fd3dead</image:loc>
+      <image:title>Auditório Sede Nacional CRESOL</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/sonus-site-ae590.firebasestorage.app/o/projects%2F1780178450346-IMG202605301655401.jpg?alt=media&amp;token=84159569-7565-483c-a13d-6457b87d0525</image:loc>
+      <image:title>Auditório Sede Nacional CRESOL</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://sonusproaudio.com.br/projetos/29</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-09-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/sonus-site-ae590.firebasestorage.app/o/projects%2F1780179070557-IMG20260530160239.jpg?alt=media&amp;token=398e5de6-e5d3-4262-a2e6-8f08bbb48831</image:loc>
+      <image:title>Sala dos diretores Sede Nacional CRESOL</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/sonus-site-ae590.firebasestorage.app/o/projects%2F1780179206700-IMG20260530160103.jpg?alt=media&amp;token=2ff66244-dbaa-478c-a919-162f63734b36</image:loc>
+      <image:title>Sala dos diretores Sede Nacional CRESOL</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/sonus-site-ae590.firebasestorage.app/o/projects%2F1780179187342-IMG20260530160254.jpg?alt=media&amp;token=63208b2b-028f-47c5-9ec2-b786d3cedc09</image:loc>
+      <image:title>Sala dos diretores Sede Nacional CRESOL</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/sonus-site-ae590.firebasestorage.app/o/projects%2F1780179163884-IMG20260530160152.jpg?alt=media&amp;token=9b29f68c-a019-4bdc-9e0d-d03f4bcaa894</image:loc>
+      <image:title>Sala dos diretores Sede Nacional CRESOL</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/sonus-site-ae590.firebasestorage.app/o/projects%2F1780179195492-IMG20260530160134.jpg?alt=media&amp;token=b74b059a-6c18-42b5-b2a0-45ad72284d3e</image:loc>
+      <image:title>Sala dos diretores Sede Nacional CRESOL</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/sonus-site-ae590.firebasestorage.app/o/projects%2F1780179151326-IMG20260530160349.jpg?alt=media&amp;token=d87fe0d2-b8ce-4521-b009-4e5f28e52c1f</image:loc>
+      <image:title>Sala dos diretores Sede Nacional CRESOL</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://sonusproaudio.com.br/projetos/30</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-07-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/sonus-site-ae590.firebasestorage.app/o/projects%2F1781895864662-CentroAdministrativoCresolUniaodosVales.webp?alt=media&amp;token=6f32dd9e-7de1-46b4-8e76-026aca5c0acf</image:loc>
+      <image:title>Sede Administrativa | CRESOL Ivaiporã - PR</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/sonus-site-ae590.firebasestorage.app/o/projects%2F1781895927548-CACresolUniaodosVales03.jpeg?alt=media&amp;token=12527371-6f0f-4d2c-84d6-6e6aef1e04aa</image:loc>
+      <image:title>Sede Administrativa | CRESOL Ivaiporã - PR</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/sonus-site-ae590.firebasestorage.app/o/projects%2F1781895935198-CACresolUniaodosVales01.jpeg?alt=media&amp;token=3962976d-810b-4880-a0d0-84cd1426b3e3</image:loc>
+      <image:title>Sede Administrativa | CRESOL Ivaiporã - PR</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/sonus-site-ae590.firebasestorage.app/o/projects%2F1781895950415-CACresolUniaodosVales02768x1024.webp?alt=media&amp;token=dffd20d7-3f83-45ee-9e2d-5a93b312c187</image:loc>
+      <image:title>Sede Administrativa | CRESOL Ivaiporã - PR</image:title>
+    </image:image>
   </url>
 </urlset>

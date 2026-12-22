@@ -35,15 +35,26 @@ export async function getProjects(): Promise<Project[]> {
   cachePromise = (async () => {
     try {
       // Uso da REST API nativa para evitar os 300KB do Firebase SDK!
-      const res = await fetch("https://firestore.googleapis.com/v1/projects/sonus-site-ae590/databases/(default)/documents/projects");
-      if (!res.ok) throw new Error("Falha na API");
-      const json = await res.json();
-      
-      if (!json.documents || json.documents.length === 0) {
+      const baseUrl = "https://firestore.googleapis.com/v1/projects/sonus-site-ae590/databases/(default)/documents/projects";
+      const allDocs: any[] = [];
+      let pageToken: string | undefined;
+
+      do {
+        const url = `${baseUrl}?pageSize=100${pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : ""}`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error("Falha na API");
+        const json = await res.json();
+        if (json.documents && json.documents.length > 0) {
+          allDocs.push(...json.documents);
+        }
+        pageToken = json.nextPageToken || undefined;
+      } while (pageToken);
+
+      if (allDocs.length === 0) {
         throw new Error("Vazio");
       }
 
-      const projects: Project[] = json.documents.map((doc: any) => {
+      const projects: Project[] = allDocs.map((doc: any) => {
         const f = doc.fields;
         const images = f.images?.arrayValue?.values ? f.images.arrayValue.values.map((v: any) => v.stringValue) : [];
         const tags = f.tags?.arrayValue?.values ? f.tags.arrayValue.values.map((v: any) => v.stringValue) : [];

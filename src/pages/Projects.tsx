@@ -100,11 +100,11 @@ export function Projects() {
 }
 
 function ProjectGrid({ filter, projects, loading }: { filter: string, projects: Project[], loading: boolean }) {
-  const [visibleCount, setVisibleCount] = useState(6)
+  const [visibleCount, setVisibleCount] = useState(18)
 
   // Reseta o contador quando muda o filtro
   useEffect(() => {
-    setVisibleCount(6)
+    setVisibleCount(18)
   }, [filter])
 
   if (loading) {
@@ -203,6 +203,7 @@ function ProjectCard({ project, index }: { project: Project, index: number }) {
 
   const isTall = index % 5 === 0 || index % 5 === 3;
   const heightClass = isTall ? "aspect-[3/4]" : "aspect-square md:aspect-[4/3]";
+  const isPrerender = typeof window !== "undefined" && Boolean(window.__SONUS_PRERENDER__);
 
   return (
     <Link 
@@ -217,7 +218,7 @@ function ProjectCard({ project, index }: { project: Project, index: number }) {
       }}
     >
       <motion.article
-        initial={{ opacity: 0, y: 20 }}
+        initial={isPrerender ? false : { opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: (index % 6) * 0.1 }}
         className={`group relative rounded-[2rem] overflow-hidden bg-zinc-100 dark:bg-[#05060A] border border-black/5 dark:border-white/5 cursor-pointer transition-colors duration-300 ${heightClass}`}
