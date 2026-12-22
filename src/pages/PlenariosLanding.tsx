@@ -10,6 +10,7 @@ import { logLead, getUserGeo } from "@/lib/analytics"
 import { sendLeadEmail } from "@/lib/emailService"
 
 import { Button } from "@/components/ui/button"
+import { FormTurnstile } from "@/components/ui/FormTurnstile"
 import { FadeIn } from "@/components/ui/FadeIn"
 import { Reveal } from "@/components/ui/Reveal"
 import { LiveSessionSimulator } from "@/components/plenarios/LiveSessionSimulator";
@@ -17,7 +18,7 @@ import { InlineWhatsAppCta } from "@/components/ui/InlineWhatsAppCta";
 const WarrantyShield3D = lazy(() => import("@/components/plenarios/WarrantyShield3D").then(m => ({ default: m.WarrantyShield3D })));
 
 const LPFooter = lazy(() => import("@/components/layout/LPFooter").then(m => ({ default: m.LPFooter })))
-const TestimonialSection = lazy(() => import("@/components/ui/TestimonialSection").then(m => ({ default: m.TestimonialSection })))
+import { TestimonialSection, PUBLIC_SECTOR_TESTIMONIALS } from "@/components/ui/TestimonialSection"
 const StickyCtaBar = lazy(() => import("@/components/ui/StickyCtaBar").then(m => ({ default: m.StickyCtaBar })))
 const WhatsAppButton = lazy(() => import("@/components/layout/WhatsAppButton").then(m => ({ default: m.WhatsAppButton })))
 const AeoFaq = lazy(() => import("@/components/ui/AeoFaq").then(m => ({ default: m.AeoFaq })))
@@ -301,6 +302,7 @@ const PlenariosForm = memo(function PlenariosForm() {
   const [formData, setFormData] = useState({ name: "", role: "", email: "", phone: "", message: "", honeypot: "" })
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSuccess, setIsSuccess] = useState(false)
+  const [, setTurnstileToken] = useState("")
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -391,6 +393,10 @@ const PlenariosForm = memo(function PlenariosForm() {
             <textarea required rows={4} className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500 transition-colors resize-none" placeholder="Ex: Precisamos modernizar o áudio do plenário e implementar votação eletrônica..." value={formData.message} onChange={e => setFormData({...formData, message: e.target.value})} />
           </div>
 
+          <div className="flex justify-center pt-1 min-h-[65px]">
+            <FormTurnstile onSuccess={setTurnstileToken} />
+          </div>
+
           <Button type="submit" disabled={isSubmitting} className="w-full h-14 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-lg font-bold shadow-[0_0_20px_rgba(37,99,235,0.3)] transition-all">
             {isSubmitting ? "Processando..." : "Solicitar Contato Técnico"}
           </Button>
@@ -478,11 +484,11 @@ return (
             </FadeIn>
             
             <Reveal>
-              <h1 className="text-[14vw] sm:text-[5.5rem] lg:text-[7rem] xl:text-[8.5rem] font-black tracking-tighter leading-[0.85] uppercase text-white">
-                Plenário
+              <h1 className="text-4xl sm:text-6xl lg:text-[5rem] xl:text-[5.75rem] font-black tracking-tighter leading-[0.95] uppercase text-white">
+                Automação de
                 <br/>
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-zinc-500 to-zinc-700" style={{ WebkitTextStroke: '1px rgba(255,255,255,0.9)' }}>
-                  Do Futuro
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-300 to-white">
+                  Plenários e Câmaras.
                 </span>
               </h1>
             </Reveal>
@@ -997,7 +1003,7 @@ return (
             answer: "Sim. A plataforma de gestão legislativa é acessível via navegador web e permite que qualquer servidor autorizado cadastre parlamentares, organize pautas e gere relatórios oficiais de votação nominal com assinatura digital SHA-256, sem necessidade de suporte técnico externo."
           }
         ]} />
-        <TestimonialSection />
+        <TestimonialSection testimonials={PUBLIC_SECTOR_TESTIMONIALS} />
         <LPFooter />
         <WhatsAppButton message="Olá! Gostaria de iniciar um levantamento técnico para a minha Câmara Municipal." />
         <StickyCtaBar />

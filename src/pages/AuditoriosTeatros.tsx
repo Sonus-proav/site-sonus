@@ -8,7 +8,7 @@ import { SEO } from "@/components/SEO"
 import { ORG_ID, SITE_URL, SONUS_ORGANIZATION, buildBreadcrumb, buildGraph } from "@/lib/schema"
 import { Navbar } from "@/components/layout/Navbar"
 const LPFooter = lazy(() => import("@/components/layout/LPFooter").then(m => ({ default: m.LPFooter })))
-const TestimonialSection = lazy(() => import("@/components/ui/TestimonialSection").then(m => ({ default: m.TestimonialSection })))
+import { TestimonialSection, AUDITORIUM_TESTIMONIALS } from "@/components/ui/TestimonialSection"
 const StickyCtaBar = lazy(() => import("@/components/ui/StickyCtaBar").then(m => ({ default: m.StickyCtaBar })))
 const WarrantyBanner = lazy(() => import("@/components/layout/WarrantyBanner").then(m => ({ default: m.WarrantyBanner })))
 const WhatsAppButton = lazy(() => import("@/components/layout/WhatsAppButton").then(m => ({ default: m.WhatsAppButton })))
@@ -292,11 +292,10 @@ export function AuditoriosTeatros() {
         <motion.div style={{ opacity: heroOpacity }} className="max-w-6xl mx-auto relative z-10 w-full flex flex-col md:flex-row items-center gap-8 md:gap-16 py-32">
           <div className="w-full md:w-3/5 space-y-8 text-center md:text-left">
             <Reveal delay={0.1}>
-              <h1 className="text-[3rem] md:text-[4.5rem] lg:text-[6rem] font-black tracking-tighter text-white leading-[0.85] drop-shadow-2xl">
-                ONDE CADA<br />
-                NOTA<br />
+              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.5rem] font-black tracking-tighter text-white leading-[0.98] drop-shadow-2xl">
+                Engenharia Audiovisual para{" "}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">
-                  IMPORTA.
+                  Auditórios e Teatros.
                 </span>
               </h1>
             </Reveal>
@@ -542,6 +541,7 @@ export function AuditoriosTeatros() {
                   <div className="absolute left-0 top-0 bottom-0 w-1 bg-primary/50 rounded-l-2xl" />
                   <h4 className="text-sm font-bold text-white mb-3 uppercase tracking-wider pl-4">A Solução Sonus</h4>
                   <p className="text-zinc-400 leading-relaxed pl-4">Implementamos caixas acústicas de altíssima fidelidade projetadas para serem virtualmente invisíveis, respeitando 100% da identidade arquitetônica aprovada.</p>
+                  <Link to="/projetos/18" className="inline-flex items-center gap-1.5 pl-4 mt-4 text-sm font-semibold text-cyan-400 hover:underline">Ver estudo de caso completo <ArrowRight className="w-4 h-4" /></Link>
                 </SpotlightCard>
               </FadeIn>
             </div>
@@ -559,6 +559,7 @@ export function AuditoriosTeatros() {
                   <div className="absolute left-0 top-0 bottom-0 w-1 bg-primary/50 rounded-l-2xl" />
                   <h4 className="text-sm font-bold text-white mb-3 uppercase tracking-wider pl-4">A Solução Sonus</h4>
                   <p className="text-zinc-400 leading-relaxed pl-4">Calibração perfeita do sistema de difusão sonora, garantindo que o som chegue limpo e na pressão exata na última fileira, sem cansar os ouvidos após horas de evento.</p>
+                  <Link to="/projetos/28" className="inline-flex items-center gap-1.5 pl-4 mt-4 text-sm font-semibold text-cyan-400 hover:underline">Ver estudo de caso completo <ArrowRight className="w-4 h-4" /></Link>
                 </SpotlightCard>
               </FadeIn>
               <FadeIn delay={0.2} className="order-1 md:order-2 md:sticky md:top-32">
@@ -574,7 +575,13 @@ export function AuditoriosTeatros() {
             </div>
           </div>
           
-          <FadeIn delay={0.3} className="mt-20 text-center">
+          <FadeIn delay={0.25} className="mt-16 flex flex-wrap justify-center gap-3">
+            <Link to="/projetos/20" className="px-4 py-2 rounded-full border border-white/10 bg-white/[0.03] hover:border-cyan-400/40 text-xs sm:text-sm text-zinc-300 hover:text-white transition-colors">Case: Auditório Cesul →</Link>
+            <Link to="/projetos/22" className="px-4 py-2 rounded-full border border-white/10 bg-white/[0.03] hover:border-cyan-400/40 text-xs sm:text-sm text-zinc-300 hover:text-white transition-colors">Case: Auditório UNOESC →</Link>
+            <Link to="/qsys" className="px-4 py-2 rounded-full border border-cyan-500/25 bg-cyan-500/10 hover:border-cyan-400/50 text-xs sm:text-sm text-cyan-300 hover:text-white transition-colors">Automação Q-SYS →</Link>
+          </FadeIn>
+
+          <FadeIn delay={0.3} className="mt-8 text-center">
             <Link to="/projetos">
               <Button variant="outline" className="h-14 px-8 rounded-full bg-white/5 border-white/10 hover:bg-white/10 text-white font-medium text-lg transition-all">
                 Ver todos os Projetos <ArrowRight className="w-5 h-5 ml-2" />
@@ -682,7 +689,7 @@ export function AuditoriosTeatros() {
             answer: "O valor depende do tamanho do espaço, do formato da platéia e das necessidades (palestras, shows, teatro). A Sonus não vende apenas as caixas de som, nós entregamos o projeto executivo, a instalação, o cabeamento e a garantia técnica. Fale com nosso especialista para dimensionarmos um orçamento preciso sem compromisso."
           }
         ]} />
-        <TestimonialSection />
+        <TestimonialSection testimonials={AUDITORIUM_TESTIMONIALS} />
         <LPFooter />
         <WhatsAppButton message="Olá, gostaria de saber mais sobre projetos para auditórios." />
         <StickyCtaBar />

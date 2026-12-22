@@ -276,8 +276,8 @@ export function EducacaoLanding() {
     <div className="flex flex-col min-h-screen bg-[#030407] text-white selection:bg-cyan-500/30 font-sans overflow-x-hidden">
       <SEO
         schema={educacaoSchema}
-        title="Engenharia Audiovisual para Educação e Ensino Híbrido Q-SYS | Sonus Pro AV"
-        description="Padronização de salas de aula híbridas (HyFlex), auditórios, salas divisíveis e campus paging com ecossistema Q-SYS. Operação One-Touch para docentes e gestão remota Q-SYS Reflect para TI."
+        title="Áudio, Vídeo e Q-SYS para Educação e Campus | Sonus Pro AV"
+        description="Padronize salas híbridas (HyFlex), auditórios e campus paging com Q-SYS. Um toque para professores, gestão remota Q-SYS Reflect e 3 anos de garantia."
         keywords="engenharia audiovisual educação, salas de aula híbridas hyflex, automação q-sys universidades, microfone de teto beamforming sala de aula, q-sys visionsuite, q-sys reflect, sonorização auditório universitário, campus paging ip"
         image="/teatro-unisep.webp"
         url="https://sonusproaudio.com.br/educacao"

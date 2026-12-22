@@ -5,7 +5,7 @@ import { useLocation, useNavigate, Link } from "react-router-dom"
 import { motion,  } from "framer-motion"
 import { ArrowRight,  } from "lucide-react"
 
-import { trackLeadConversion } from "@/lib/metaPixel"
+import { trackLeadConversion, trackWhatsAppClick } from "@/lib/metaPixel"
 import { logLead, getUserGeo } from "@/lib/analytics"
 import { sendLeadEmail } from "@/lib/emailService"
 import { SEO } from "../components/SEO"
@@ -66,6 +66,24 @@ export function Home() {
   const [, setTurnstileToken] = useState("")
   const [isFormFocused, setIsFormFocused] = useState(false)
 
+  const handleHeroWhatsApp = () => {
+    trackWhatsAppClick("whatsapp_hero", "home")
+    getUserGeo().then((geo) => {
+      logLead({
+        type: "whatsapp",
+        source: "/",
+        city: geo.city || "Desconhecida",
+        region: geo.region || "Desconhecida",
+        country: geo.country || "BR",
+        device: /Mobile|Android|iPhone/i.test(navigator.userAgent) ? "Mobile" : "Desktop",
+        timestamp: Date.now(),
+        whatsappOrigin: "whatsapp_hero",
+      })
+    }).catch(() => {})
+    const text = "Olá! Gostaria de falar com a engenharia da Sonus sobre um projeto audiovisual."
+    window.open(`https://wa.me/5546920013151?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer")
+  }
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (formData.honeypot) return
@@ -113,8 +131,8 @@ export function Home() {
   return (
     <div className="flex flex-col min-h-screen bg-[#050505] text-zinc-100 font-sans selection:bg-cyan-500/30 selection:text-white">
       <SEO 
-        title="Sonus Pro AV | Integração de Áudio e Vídeo para Ambientes Profissionais" 
-        description="Projetamos e instalamos sistemas de som, videoconferência e automação. Transformamos auditórios, salas de reunião e plenários em espaços fáceis de usar e totalmente integrados à rede da empresa." 
+        title="Sonus Pro Audio | Engenharia Audiovisual e Automação Q-SYS" 
+        description="Projetos e instalação de áudio, vídeo e automação Q-SYS para empresas, universidades, estúdios, auditórios, plenários e igrejas. Brasil e LATAM." 
         url={`${SITE_URL}/`}
         schema={buildGraph(
           {
@@ -163,7 +181,7 @@ export function Home() {
                 initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 0.3 }}
                 className="mt-6 text-lg md:text-xl text-zinc-300 font-light max-w-xl leading-relaxed"
               >
-                Projetamos e instalamos sistemas de som, videoconferência e automação. Transformamos auditórios, salas de reunião e plenários em espaços fáceis de usar, com tecnologia discreta e totalmente integrada à rede da sua empresa.
+                Projetamos e instalamos sistemas permanentes de som, videoconferência e automação Q-SYS para empresas, universidades, estúdios de podcast, auditórios, plenários e igrejas — tecnologia discreta, fácil de operar e integrada à rede.
               </motion.p>
 
               <motion.div 
@@ -174,9 +192,7 @@ export function Home() {
                     Nossos Projetos
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </Link>
-                  <a href="https://wa.me/5546920013151" target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl border border-white/20 bg-white/5 text-white hover:bg-white/10 font-bold uppercase tracking-widest text-xs lg:text-sm transition-all duration-300 hover:-translate-y-1">
-                      Falar com Engenharia
-                    </a>
+                  <button type="button" onClick={handleHeroWhatsApp} className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl border border-white/20 bg-white/5 text-white hover:bg-white/10 font-bold uppercase tracking-widest text-xs lg:text-sm transition-all duration-300 hover:-translate-y-1">Falar com Engenharia</button>
                   <Link to="/solucoes" onClick={() => { (window as any).dataLayer = (window as any).dataLayer || []; (window as any).dataLayer.push({ event: "navigate_solucoes_hero" }); }} className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl border border-white/10 text-zinc-300 hover:text-white hover:border-white/30 font-bold uppercase tracking-widest text-xs transition-all duration-300 hover:bg-white/5">
                     Nossas Soluções
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m9 18 6-6-6-6"/></svg>
@@ -237,6 +253,7 @@ export function Home() {
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-5xl font-black tracking-tighter text-white mb-4">Pronto para blindar seu espaço?</h2>
             <p className="text-lg text-zinc-400 font-light">Fale com nossos especialistas e agende uma consultoria técnica.</p>
+            <p className="text-xs text-zinc-500 mt-3">Atuação exclusiva em projetos permanentes de engenharia audiovisual — não realizamos locação de equipamentos ou espaços.</p>
           </div>
 
           <form onSubmit={handleSubmit} onFocusCapture={() => setIsFormFocused(true)} onBlurCapture={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setIsFormFocused(false); }} className="space-y-6">

@@ -3,6 +3,7 @@ import { useState, useEffect, useRef } from "react"
 import { logLead, getUserGeo } from "@/lib/analytics"
 import { sendLeadEmail } from "@/lib/emailService"
 import { Helmet } from "react-helmet-async"
+import { Link } from "react-router-dom"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
@@ -14,14 +15,14 @@ import { SpotlightCard } from "@/components/ui/SpotlightCard"
 import { 
   Video, Mic, Cast, PhoneCall, Users, PhoneOff, MicOff, CheckCircle2, 
   Camera, Wifi, Target, ShieldCheck, 
-  Settings, ChevronRight
+  Settings, ChevronRight, ArrowRight
 } from "lucide-react"
 import { SEO } from "@/components/SEO"
 import { ORG_ID, SITE_URL, SONUS_ORGANIZATION, buildBreadcrumb, buildGraph } from "@/lib/schema"
 import { lazy, Suspense } from "react"
 import { Navbar } from "@/components/layout/Navbar"
 const LPFooter = lazy(() => import("@/components/layout/LPFooter").then(m => ({ default: m.LPFooter })))
-const TestimonialSection = lazy(() => import("@/components/ui/TestimonialSection").then(m => ({ default: m.TestimonialSection })))
+import { TestimonialSection, CORPORATE_TESTIMONIALS } from "@/components/ui/TestimonialSection"
 const StickyCtaBar = lazy(() => import("@/components/ui/StickyCtaBar").then(m => ({ default: m.StickyCtaBar })))
 const WarrantyBanner = lazy(() => import("@/components/layout/WarrantyBanner").then(m => ({ default: m.WarrantyBanner })))
 const WhatsAppButton = lazy(() => import("@/components/layout/WhatsAppButton").then(m => ({ default: m.WhatsAppButton })))
@@ -575,6 +576,34 @@ export function MeetingRoomsLanding() {
         </div>
       </section>
 
+      <section className="py-20 px-4 bg-[#050505] border-t border-white/5">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div>
+              <span className="text-emerald-400 font-mono text-xs uppercase tracking-widest">Cases Verificáveis</span>
+              <h2 className="text-3xl md:text-4xl font-bold text-white mt-2">Projetos Corporativos Executados</h2>
+            </div>
+            <Link to="/qsys" className="inline-flex items-center gap-2 text-sm font-semibold text-emerald-400 hover:underline">
+              Conhecer a Plataforma Q-SYS <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {[
+              { to: "/projetos/29", tag: "Diretoria", title: "Sala dos Diretores — Sede Nacional CRESOL", desc: "Videoconferência em um toque com captação invisível e automação Q-SYS." },
+              { to: "/projetos/23", tag: "Administrativo", title: "Centro Administrativo — Cresol Chopinzinho", desc: "Integração de salas corporativas e áreas de treinamento em rede IP." },
+              { to: "/projetos/30", tag: "Corporativo", title: "Sede Administrativa — CRESOL Ivaiporã", desc: "Infraestrutura audiovisual padronizada para reuniões presenciais e híbridas." },
+            ].map((item) => (
+              <Link key={item.to} to={item.to} className="group rounded-2xl border border-white/10 bg-zinc-950/70 hover:border-emerald-500/40 p-6 transition-colors flex flex-col">
+                <span className="text-[11px] font-bold uppercase tracking-widest text-emerald-400">{item.tag}</span>
+                <h3 className="text-lg font-bold text-white mt-2 mb-2 group-hover:text-emerald-300 transition-colors">{item.title}</h3>
+                <p className="text-sm text-zinc-400 font-light leading-relaxed mb-4 flex-1">{item.desc}</p>
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400">Ver estudo de caso <ArrowRight className="w-3.5 h-3.5" /></span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <WarrantyBanner variant="qsys" title="3 Anos de Garantia Premium" description="Confiamos plenamente na robustez das nossas instalações corporativas. 3 anos de garantia integral sobre infraestrutura." />
 
       {/* ══════════════════════════════════════════════ */}
@@ -587,6 +616,7 @@ export function MeetingRoomsLanding() {
               Otimize Sua <span className="text-emerald-500">Boardroom</span>
             </h2>
             <p className="text-zinc-400">Nossos especialistas entrarão em contato para um diagnóstico sem compromisso.</p>
+            <p className="text-xs text-zinc-500 mt-2">Projetos permanentes de engenharia AV corporativa — não realizamos locação de salas ou coworking.</p>
           </div>
 
           <SpotlightCard className="rounded-[2rem] p-6 md:p-12 border border-white/10 bg-zinc-950/50">
@@ -651,7 +681,7 @@ export function MeetingRoomsLanding() {
             answer: "O melhor sistema é aquele que ninguém percebe que está lá. Para diretorias, recomendamos câmeras de enquadramento automático (que focam sozinhas em quem fala), microfones embutidos no teto e o ecossistema Q-SYS, que gerencia tudo de forma infalível e segura pela rede de TI da empresa."
           }
         ]} />
-        <TestimonialSection />
+        <TestimonialSection testimonials={CORPORATE_TESTIMONIALS} />
         <LPFooter />
         <WhatsAppButton message="Olá! Gostaria de otimizar minha sala de reunião." />
         <StickyCtaBar />

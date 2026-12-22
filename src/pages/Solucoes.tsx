@@ -33,8 +33,8 @@ export function Solucoes() {
   return (
     <div className="flex flex-col min-h-screen bg-[#050505] text-white selection:bg-cyan-500/30 font-sans overflow-x-hidden">
       <SEO 
-        title="Ecossistema de Soluções | Sonus Pro AV" 
-        description="Conheça nossas verticais de tecnologia audiovisual: Educação e Universidades, Estúdios de Podcast Autônomos, Plenários, Salas Corporativas, Auditórios, Igrejas, Bares e Plataforma Q-SYS." 
+        title="Soluções em Engenharia Audiovisual e Q-SYS | Sonus Pro Audio" 
+        description="Verticais de engenharia audiovisual Sonus: Educação, Estúdios de Podcast, Q-SYS, Salas Corporativas, Auditórios, Plenários, Igrejas e Bares no Brasil e LATAM." 
         url="https://sonusproaudio.com.br/solucoes"
         schema={schema}
       />
@@ -62,8 +62,8 @@ export function Solucoes() {
                 </div>
               </Reveal>
               <Reveal delay={0.1}>
-                <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-[6rem] font-black tracking-tighter leading-[1.05] sm:leading-[1] mb-6 sm:mb-8 text-white drop-shadow-2xl">
-                  A fundação de <br/> <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">ambientes críticos.</span>
+                <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-[5.25rem] font-black tracking-tighter leading-[1.05] sm:leading-[1] mb-6 sm:mb-8 text-white drop-shadow-2xl">
+                  Soluções em <br/> <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">Engenharia Audiovisual.</span>
                 </h1>
               </Reveal>
               <Reveal delay={0.2}>
@@ -360,6 +360,27 @@ export function Solucoes() {
             </SpotlightCard>
 
           </div>
+
+          {/* Final Conversion CTA */}
+          <section className="mt-16 rounded-3xl border border-cyan-500/20 bg-gradient-to-br from-cyan-950/30 via-zinc-950/90 to-blue-950/30 p-8 md:p-14 text-center relative overflow-hidden">
+            <div className="relative z-10 max-w-3xl mx-auto">
+              <span className="inline-block text-[11px] font-bold uppercase tracking-[0.2em] text-cyan-400 mb-3">Diagnóstico Técnico • Brasil e LATAM</span>
+              <h2 className="text-2xl sm:text-3xl md:text-5xl font-black tracking-tight text-white mb-4">
+                Precisa definir a arquitetura ideal para o seu projeto?
+              </h2>
+              <p className="text-zinc-300 text-base md:text-lg font-light leading-relaxed mb-8">
+                Converse com nossa engenharia para dimensionar áudio, vídeo, acústica 3D e automação Q-SYS sob medida para o seu ambiente.
+              </p>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <Link to="/#contato" className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white text-black hover:bg-cyan-400 px-8 py-4 rounded-full font-bold uppercase tracking-widest text-xs transition-colors">
+                  Solicitar Diagnóstico Técnico <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link to="/projetos" className="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-white/20 hover:border-white/50 text-white px-8 py-4 rounded-full font-bold uppercase tracking-widest text-xs transition-colors">
+                  Ver Portfólio de Obras
+                </Link>
+              </div>
+            </div>
+          </section>
         </div>
       </main>
 

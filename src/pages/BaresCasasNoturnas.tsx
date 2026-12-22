@@ -9,6 +9,7 @@ import { LPFooter } from "@/components/layout/LPFooter"
 import { StickyCtaBar } from "@/components/ui/StickyCtaBar"
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton"
 import { AeoFaq } from "@/components/ui/AeoFaq"
+import { TestimonialSection, NIGHTCLUB_TESTIMONIALS } from "@/components/ui/TestimonialSection"
 import { FadeIn } from "@/components/ui/FadeIn"
 import { Reveal } from "@/components/ui/Reveal"
 import { Magnetic } from "@/components/ui/Magnetic"
@@ -299,9 +300,9 @@ export function BaresCasasNoturnas() {
     <div className="flex flex-col min-h-screen bg-[#020202] text-white selection:bg-blue-500/30">
       <SEO
         title="Sonorização Profissional para Bares e Clubes | Sonus Pro AV"
-        description="Infraestrutura de áudio de alta pressão sonora para a pista, com controle eletrônico rigoroso de limites de emissão."
+        description="Sonorização profissional para bares e casas noturnas: alta pressão na pista, zoneamento DSP, limitador anti-queima e laudo acústico com ART. 3 anos de garantia."
         keywords="sonorização de bares, laudo acústico casa noturna, projeto de áudio boates, dsp para bares, projeto de acústica nacional, sonorização profissional"
-        image="/og-image.jpg"
+        image="/soundwave-bg.webp"
         url="https://sonusproaudio.com.br/bares-e-casas-noturnas"
         schema={schema}
       />
@@ -710,6 +711,7 @@ export function BaresCasasNoturnas() {
       </main>
 
       <AeoFaq faqs={faqs} title="Perguntas Frequentes" subtitle="Respostas Diretas" />
+      <TestimonialSection title="Quem contrata engenharia Sonus recomenda." subtitle="Líderes que trocaram improviso por sistemas permanentes e confiáveis." testimonials={NIGHTCLUB_TESTIMONIALS} />
       <LPFooter />
       <WhatsAppButton />
       <StickyCtaBar />

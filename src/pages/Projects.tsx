@@ -94,6 +94,26 @@ export function Projects() {
             </TabsContent>
           </Tabs>
         </FadeIn>
+
+        <section className="mt-20 rounded-3xl border border-black/10 dark:border-white/10 bg-zinc-100/80 dark:bg-zinc-950/80 p-8 md:p-14 text-center relative z-10">
+          <div className="max-w-3xl mx-auto">
+            <span className="inline-block text-[11px] font-bold uppercase tracking-[0.2em] text-primary mb-3">Engenharia Audiovisual Permanente</span>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-black dark:text-white mb-4">
+              Quer levar esse padrão de engenharia para o seu espaço?
+            </h2>
+            <p className="text-zinc-600 dark:text-zinc-400 text-base md:text-lg font-light leading-relaxed mb-8">
+              Projetamos, simulamos acusticamente em 3D e executamos a instalação presencial em todo o Brasil e América Latina.
+            </p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <Link to="/#contato" className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-white px-8 py-4 rounded-full font-bold text-sm transition-colors">
+                Solicitar Consultoria Técnica <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link to="/solucoes" className="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-black/15 dark:border-white/20 hover:border-primary/50 text-black dark:text-white px-8 py-4 rounded-full font-semibold text-sm transition-colors">
+                Explorar Soluções por Vertical
+              </Link>
+            </div>
+          </div>
+        </section>
       </div>
     </div>
   )

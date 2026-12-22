@@ -16,28 +16,68 @@ interface TestimonialSectionProps {
   testimonials?: Testimonial[]
 }
 
+const isPrerender =
+  (typeof window !== "undefined" && Boolean(window.__SONUS_PRERENDER__)) ||
+  (typeof navigator !== "undefined" && /HeadlessChrome|Prerender|ReactSnap/i.test(navigator.userAgent))
+
+const TESTIMONIAL_FELIPE: Testimonial = {
+  name: "Felipe",
+  role: "Gerente de TI",
+  company: "Multinacional Corporativa",
+  initials: "F",
+  text: "A gente perdia pelo menos uns 15 minutos de cada reunião só tentando fazer o áudio funcionar nas salas antigas. O que a Sonus fez aqui foi absurdo: eles padronizaram tudo. Hoje a diretoria entra, aperta um único botão na tela e a videoconferência simplesmente liga. Zeramos os chamados no TI por conta de microfone mudo."
+}
+
+const TESTIMONIAL_LEANDRO: Testimonial = {
+  name: "Pr. Leandro",
+  role: "Pastor Presidente",
+  company: "Comunidade Cristã",
+  initials: "PL",
+  text: "Sempre sofremos com o som reverberando na Igreja e a palavra não era entendida no fundo do templo. A Sonus não apenas trocou as caixas; eles desenharam um projeto acústico e de PA do zero. Hoje a palavra é clara como cristal, do primeiro ao último banco."
+}
+
+const TESTIMONIAL_ANA: Testimonial = {
+  name: "Ana",
+  role: "Diretora Acadêmica",
+  company: "Universidade Privada",
+  initials: "A",
+  text: "O Teatro do campus precisava de um sistema à altura dos grandes espetáculos e ao mesmo tempo simples o suficiente para eventos diários. A equipe da Sonus entregou um sistema robusto de áudio, painel de LED e iluminação que superou nossas expectativas. A execução da obra foi impecável."
+}
+
 const defaultTestimonials: Testimonial[] = [
-  {
-    name: "Felipe",
-    role: "Gerente de TI",
-    company: "Multinacional Corporativa",
-    initials: "F",
-    text: "A gente perdia pelo menos uns 15 minutos de cada reunião só tentando fazer o áudio funcionar nas salas antigas. O que a Sonus fez aqui foi absurdo: eles padronizaram tudo. Hoje a diretoria entra, aperta um único botão na tela e a videoconferência simplesmente liga. Zeramos os chamados no TI por conta de microfone mudo."
-  },
-  {
-    name: "Pr. Leandro",
-    role: "Pastor Presidente",
-    company: "Comunidade Cristã",
-    initials: "PL",
-    text: "Sempre sofremos com o som reverberando na Igreja e a palavra não era entendida no fundo do templo. A Sonus não apenas trocou as caixas; eles desenharam um projeto acústico e de PA do zero. Hoje a palavra é clara como cristal, do primeiro ao último banco."
-  },
-  {
-    name: "Ana",
-    role: "Diretora Acadêmica",
-    company: "Universidade Privada",
-    initials: "A",
-    text: "O Teatro do campus precisava de um sistema à altura dos grandes espetáculos e ao mesmo tempo simples o suficiente para eventos diários. A equipe da Sonus entregou um sistema robusto de áudio, painel de LED e iluminação que superou nossas expectativas. A execução da obra foi impecável."
-  }
+  TESTIMONIAL_FELIPE,
+  TESTIMONIAL_LEANDRO,
+  TESTIMONIAL_ANA,
+]
+
+export const CORPORATE_TESTIMONIALS: Testimonial[] = [
+  TESTIMONIAL_FELIPE,
+  TESTIMONIAL_ANA,
+  TESTIMONIAL_LEANDRO,
+]
+
+export const CHURCH_TESTIMONIALS: Testimonial[] = [
+  TESTIMONIAL_LEANDRO,
+  TESTIMONIAL_ANA,
+  TESTIMONIAL_FELIPE,
+]
+
+export const AUDITORIUM_TESTIMONIALS: Testimonial[] = [
+  TESTIMONIAL_ANA,
+  TESTIMONIAL_FELIPE,
+  TESTIMONIAL_LEANDRO,
+]
+
+export const PUBLIC_SECTOR_TESTIMONIALS: Testimonial[] = [
+  TESTIMONIAL_FELIPE,
+  TESTIMONIAL_ANA,
+  TESTIMONIAL_LEANDRO,
+]
+
+export const NIGHTCLUB_TESTIMONIALS: Testimonial[] = [
+  TESTIMONIAL_FELIPE,
+  TESTIMONIAL_ANA,
+  TESTIMONIAL_LEANDRO,
 ]
 
 export function TestimonialSection({
@@ -82,7 +122,7 @@ export function TestimonialSection({
         <div className="flex flex-col md:flex-row justify-between md:items-end mb-14 md:mb-20 gap-8">
           <div className="max-w-2xl">
             <motion.span
-              initial={{ opacity: 0, y: 12 }}
+              initial={isPrerender ? false : { opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
@@ -91,7 +131,7 @@ export function TestimonialSection({
               <span className="w-6 h-px bg-cyan-400/60" /> Prova Social
             </motion.span>
             <motion.h2
-              initial={{ opacity: 0, y: 20 }}
+              initial={isPrerender ? false : { opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7 }}
@@ -100,7 +140,7 @@ export function TestimonialSection({
               {title}
             </motion.h2>
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={isPrerender ? false : { opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7, delay: 0.15 }}
@@ -176,6 +216,17 @@ export function TestimonialSection({
               </div>
             </motion.div>
           </AnimatePresence>
+        </div>
+
+        <div className="sr-only" aria-hidden="true">
+          {testimonials.map((item, idx) => (
+            <blockquote key={idx}>
+              <p>{item.text}</p>
+              <footer>
+                {item.name} — {item.role}, {item.company}
+              </footer>
+            </blockquote>
+          ))}
         </div>
 
         <div className="flex justify-center mt-12 gap-2.5 relative z-20">

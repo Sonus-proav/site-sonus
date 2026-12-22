@@ -318,8 +318,8 @@ export function PodcastsLanding() {
   return (
     <div className="dark flex flex-col min-h-screen bg-[#060509] text-white selection:bg-amber-500/30 font-sans overflow-x-clip">
       <SEO
-        title="Estúdios e Salas de Podcast 100% Autônomos com Q-SYS | Sonus Pro Audio"
-        description="Projetos turn-key de estúdios de podcast corporativos e profissionais 100% autônomos. Automação Q-SYS em um toque, corte multi-câmera por voz e entrega automática em 9:16, 1:1 e 16:9."
+        title="Estúdios de Podcast 100% Autônomos com Q-SYS | Sonus"
+        description="Estúdios de podcast turn-key sem operador na sala: acionamento em 1 toque Q-SYS, corte de câmera por voz e entrega automática em 16:9, 9:16 e 1:1."
         image="/mixer-vu-bg.webp"
         url="https://sonusproaudio.com.br/podcasts"
         keywords="estúdio de podcast corporativo, sala de podcast autônoma Q-SYS, podcast executivo B2B, estúdio automático com corte de câmeras por voz, geração automática de cortes 9:16"

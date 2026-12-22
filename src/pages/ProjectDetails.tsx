@@ -1,6 +1,6 @@
 import { useParams, Link } from "react-router-dom"
 import { FadeIn } from "@/components/ui/FadeIn"
-import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, AlertCircle, CheckCircle2 } from "lucide-react"
+import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, AlertCircle, CheckCircle2, MessageCircle } from "lucide-react"
 import { getProjects, getCachedProjects, optimizeImageUrl, type Project } from "@/lib/publicStorage"
 import { motion, AnimatePresence } from "framer-motion"
 import { useState, useEffect, useRef } from "react"
@@ -9,6 +9,22 @@ import { SEO } from "../components/SEO"
 import { Helmet } from "react-helmet-async"
 import { PreferredSourceBadge } from "@/components/PreferredSourceBadge"
 import { ORG_ID, SITE_URL, buildBreadcrumb, buildGraph } from "@/lib/schema"
+import { trackWhatsAppClick } from "@/lib/metaPixel"
+import { logLead, getUserGeo } from "@/lib/analytics"
+
+function getVerticalInfo(category?: string) {
+  const cat = (category || "").toLowerCase()
+  if (cat.includes("audit") || cat.includes("teatro")) {
+    return { label: "Auditórios e Teatros", path: "/auditorios-e-teatros" }
+  }
+  if (cat.includes("igreja") || cat.includes("templo")) {
+    return { label: "Igrejas e Templos", path: "/igrejas-e-templos" }
+  }
+  if (cat.includes("corp") || cat.includes("sala")) {
+    return { label: "Salas Corporativas", path: "/salas-reuniao" }
+  }
+  return { label: "Todas as Soluções", path: "/solucoes" }
+}
 
 export function ProjectDetails() {
   const { id } = useParams()
@@ -109,6 +125,26 @@ export function ProjectDetails() {
         </Link>
       </div>
     )
+  }
+
+  const verticalInfo = getVerticalInfo(project.category)
+
+  const handleCaseWhatsApp = () => {
+    trackWhatsAppClick("whatsapp_case_cta", "project_details")
+    getUserGeo().then((geo) => {
+      logLead({
+        type: "whatsapp",
+        source: `/projetos/${project.id}`,
+        city: geo.city || "Desconhecida",
+        region: geo.region || "Desconhecida",
+        country: geo.country || "BR",
+        device: /Mobile|Android|iPhone/i.test(navigator.userAgent) ? "Mobile" : "Desktop",
+        timestamp: Date.now(),
+        whatsappOrigin: "whatsapp_case_cta",
+      })
+    }).catch(() => {})
+    const text = `Olá! Vi o projeto "${project.title}" no portfólio da Sonus e gostaria de avaliar uma solução semelhante para o meu espaço.`
+    window.open(`https://wa.me/5546920013151?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer")
   }
 
   const relatedProjects = (() => {
@@ -302,6 +338,44 @@ export function ProjectDetails() {
             </div>
           </FadeIn>
         </article>
+
+        <section className="mt-16 rounded-3xl border border-cyan-500/20 bg-gradient-to-br from-cyan-950/30 via-zinc-950/90 to-blue-950/30 p-8 md:p-12 relative overflow-hidden">
+          <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div className="max-w-2xl">
+              <span className="inline-block text-[11px] font-bold uppercase tracking-[0.2em] text-cyan-400 mb-3">
+                Engenharia Sob Medida • Brasil e LATAM
+              </span>
+              <h2 className="text-2xl md:text-4xl font-black tracking-tight text-white mb-3">
+                Quer um resultado como este no seu espaço?
+              </h2>
+              <p className="text-zinc-300 text-base md:text-lg font-light leading-relaxed">
+                Projetamos, simulamos acusticamente em 3D e instalamos sistemas audiovisuais permanentes com 3 anos de garantia.
+              </p>
+            </div>
+            <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3 shrink-0">
+              <button
+                type="button"
+                onClick={handleCaseWhatsApp}
+                className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-sm transition-all shadow-[0_0_25px_rgba(37,211,102,0.3)]"
+              >
+                <MessageCircle className="w-5 h-5" />
+                Falar com Engenharia no WhatsApp
+              </button>
+              <Link
+                to={verticalInfo.path}
+                className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-white font-semibold text-sm transition-colors"
+              >
+                Ver {verticalInfo.label} <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
+          <div className="mt-5 pt-5 border-t border-white/10 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-zinc-400">
+            <span>Projetos permanentes — não atuamos com locação de equipamentos.</span>
+            <Link to="/#contato" className="text-cyan-400 hover:underline font-medium">
+              Prefere solicitar orçamento por formulário? →
+            </Link>
+          </div>
+        </section>
 
         {relatedProjects.length > 0 && (
           <section aria-labelledby="related-projects-heading" className="mt-16 pt-12 border-t border-black/10 dark:border-white/10">

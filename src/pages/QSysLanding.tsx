@@ -3,6 +3,7 @@ import { InlineWhatsAppCta } from "@/components/ui/InlineWhatsAppCta";
 import { useState, useEffect, useRef, lazy, Suspense } from "react"
 import { logLead, getUserGeo } from "@/lib/analytics"
 import { sendLeadEmail } from "@/lib/emailService"
+import { Link } from "react-router-dom"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
@@ -12,7 +13,7 @@ import { Reveal } from "@/components/ui/Reveal"
 import { Magnetic } from "@/components/ui/Magnetic"
 import { SpotlightCard } from "@/components/ui/SpotlightCard"
 import { 
-  Cpu, Settings, ChevronRight, Video, Mic, Sliders, CheckCircle2, 
+  Cpu, Settings, ChevronRight, ArrowRight, Video, Mic, Sliders, CheckCircle2, 
   Play, BrainCircuit, Wifi, Battery, Globe, Zap, Network, SlidersHorizontal, MonitorPlay, Lock, PlayCircle, X
 } from "lucide-react"
 import { SEO } from "../components/SEO"
@@ -20,7 +21,7 @@ import { ORG_ID, SITE_URL, SONUS_ORGANIZATION, buildBreadcrumb, buildGraph } fro
 const WhatsAppButton = lazy(() => import("@/components/layout/WhatsAppButton").then(m => ({ default: m.WhatsAppButton })))
 import { Navbar } from "@/components/layout/Navbar"
 const LPFooter = lazy(() => import("@/components/layout/LPFooter").then(m => ({ default: m.LPFooter })))
-const TestimonialSection = lazy(() => import("@/components/ui/TestimonialSection").then(m => ({ default: m.TestimonialSection })))
+import { TestimonialSection, CORPORATE_TESTIMONIALS } from "@/components/ui/TestimonialSection"
 const StickyCtaBar = lazy(() => import("@/components/ui/StickyCtaBar").then(m => ({ default: m.StickyCtaBar })))
 const WarrantyBanner = lazy(() => import("@/components/layout/WarrantyBanner").then(m => ({ default: m.WarrantyBanner })))
 const AeoFaq = lazy(() => import("@/components/ui/AeoFaq").then(m => ({ default: m.AeoFaq })))
@@ -607,6 +608,36 @@ export function QSysLanding() {
       {/* ══════════════════════════════════════════════ */}
       {/* CONTACT FORM                                  */}
       {/* ══════════════════════════════════════════════ */}
+      <section className="py-16 px-4 relative border-t border-white/5 bg-[#050505] z-10">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+              <span className="text-blue-400 font-mono text-xs uppercase tracking-widest">Ecossistema na Prática</span>
+              <h2 className="text-2xl md:text-4xl font-bold text-white mt-2">Infraestrutura Q-SYS Aplicada</h2>
+            </div>
+            <Link to="/projetos" className="inline-flex items-center gap-2 text-sm font-semibold text-blue-400 hover:underline">
+              Ver portfólio completo <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              { to: "/projetos/28", tag: "Case • Auditório", title: "Auditório Sede Nacional CRESOL" },
+              { to: "/projetos/29", tag: "Case • Diretoria", title: "Sala dos Diretores CRESOL" },
+              { to: "/educacao", tag: "Vertical • Ensino", title: "Q-SYS para Educação e Campus" },
+              { to: "/podcasts", tag: "Vertical • Mídia", title: "Estúdios de Podcast Autônomos" },
+            ].map((item) => (
+              <Link key={item.to} to={item.to} className="group rounded-2xl border border-white/10 bg-zinc-950/70 hover:border-blue-500/40 p-5 transition-colors flex flex-col justify-between gap-3">
+                <div>
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-blue-400">{item.tag}</span>
+                  <h3 className="text-base font-bold text-white mt-1.5 group-hover:text-blue-300 transition-colors">{item.title}</h3>
+                </div>
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-400">Acessar <ArrowRight className="w-3.5 h-3.5" /></span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section id="contato" className="py-20 md:py-32 relative border-t border-white/5 px-4 z-10">
         <div className="max-w-3xl mx-auto">
           <FadeIn className="text-center mb-16">
@@ -693,7 +724,7 @@ export function QSysLanding() {
             answer: "Sim, nossa equipe possui certificações oficiais Técnicas e Comerciais Q-SYS. Desde o dimensionamento da rede, compra dos processadores, cabeamento estruturado e criação da interface (painéis touch screen), entregamos o ecossistema Q-SYS operando com excelência e garantia."
           }
         ]} />
-        <TestimonialSection />
+        <TestimonialSection testimonials={CORPORATE_TESTIMONIALS} />
         <LPFooter />
         <WhatsAppButton message="Olá! Gostaria de dimensionar um projeto Q-SYS." />
         <StickyCtaBar />

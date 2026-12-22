@@ -6,7 +6,7 @@ import { SEO } from "@/components/SEO"
 import { ORG_ID, SITE_URL, SONUS_ORGANIZATION, buildBreadcrumb, buildGraph } from "@/lib/schema"
 import { Navbar } from "@/components/layout/Navbar"
 import { LPFooter } from "@/components/layout/LPFooter"
-import { TestimonialSection } from "@/components/ui/TestimonialSection"
+import { TestimonialSection, CHURCH_TESTIMONIALS } from "@/components/ui/TestimonialSection"
 import { StickyCtaBar } from "@/components/ui/StickyCtaBar"
 const WarrantyBanner = lazy(() => import("@/components/layout/WarrantyBanner").then(m => ({ default: m.WarrantyBanner })))
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton"
@@ -177,18 +177,21 @@ export function IgrejasTemplos() {
 
   const fallbackPortfolio: any[] = [
     {
+      id: 19,
       title: "Matriz de Xanxerê",
       state: "SC",
       image: "/interior-matriz-xanxere.webp",
       description: "Projeto completo de sonorização focado na inteligibilidade da palavra falada, respeitando a arquitetura histórica do templo e proporcionando cobertura sonora uniforme para todos os fiéis."
     },
     {
+      id: 26,
       title: "Matriz de Concórdia",
       state: "SC",
       image: "/concordia.webp",
       description: "Modernização do sistema de áudio com alinhamento acústico para reduzir a reverberação natural (eco), garantindo clareza absoluta desde a primeira até a última fileira de bancos."
     },
     {
+      id: 25,
       title: "Matriz de Pato Branco",
       state: "PR",
       image: "/pato-branco.webp",
@@ -351,7 +354,7 @@ export function IgrejasTemplos() {
                   <div className="space-y-5">
                     <div className="flex items-start gap-3">
                       <VolumeX className="w-5 h-5 text-red-400 mt-1 shrink-0" />
-                      <p className="text-zinc-400 text-sm leading-relaxed">Reverberação excessiva que embolha a palavra do pregador</p>
+                      <p className="text-zinc-400 text-sm leading-relaxed">Reverberação excessiva que embola a palavra do pregador</p>
                     </div>
                     <div className="flex items-start gap-3">
                       <MicOff className="w-5 h-5 text-red-400 mt-1 shrink-0" />
@@ -494,7 +497,7 @@ export function IgrejasTemplos() {
           >
             {displayPortfolio.map((item, index) => (
               <div key={item.id || index} className="shrink-0 w-[90vw] md:w-[60vw] lg:w-[600px] snap-center md:snap-start">
-                <div className="group relative rounded-[2rem] overflow-hidden aspect-video md:aspect-[16/10] bg-zinc-900 border border-white/5 isolation-isolate [transform:translateZ(0)]">
+                <Link to={item.id ? `/projetos/${item.id}` : "/projetos"} className="block group relative rounded-[2rem] overflow-hidden aspect-video md:aspect-[16/10] bg-zinc-900 border border-white/5 hover:border-amber-500/40 transition-colors isolation-isolate [transform:translateZ(0)]">
                   <img 
                     src={item.image} 
                     alt={item.title} 
@@ -512,8 +515,8 @@ export function IgrejasTemplos() {
                   <div className="absolute bottom-0 left-0 right-0 p-8">
                     <h3 className="text-2xl md:text-3xl font-bold mb-3">{item.title}</h3>
                     <p className="text-zinc-400 text-sm leading-relaxed line-clamp-3">{item.description}</p>
-                  </div>
-                </div>
+                    <span className="inline-flex items-center gap-1.5 mt-3 text-xs font-semibold text-amber-400 group-hover:underline">Ver estudo de caso <ArrowRight className="w-3.5 h-3.5" /></span>                  </div>
+                </Link>
               </div>
             ))}
           </div>
@@ -680,7 +683,7 @@ export function IgrejasTemplos() {
           answer: "A melhor solução é retirar as caixas de retorno do chão (que poluem o som para a plateia) e implementar retornos de fone de ouvido (In-Ear) para os músicos, combinados com um isolamento em acrílico (aquário) para a bateria. Isso 'limpa' o som geral da igreja, dando clareza para a palavra e para o louvor."
         }
       ]} />
-      <TestimonialSection />
+      <TestimonialSection testimonials={CHURCH_TESTIMONIALS} />
       <LPFooter />
       <WhatsAppButton />
       <StickyCtaBar />
