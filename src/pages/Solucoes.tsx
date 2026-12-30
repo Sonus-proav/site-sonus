@@ -239,28 +239,17 @@ export function Solucoes() {
             </SpotlightCard>
 
             {/* 6. EDUCAÇÃO & UNIVERSIDADES - SPANS 6 COLS */}
-            <SpotlightCard className="col-span-1 lg:col-span-6 min-h-[380px] sm:min-h-[360px] group !p-0">
+            <SpotlightCard className="col-span-1 lg:col-span-6 min-h-[440px] sm:min-h-[400px] lg:h-[380px] group !p-0">
               <div className="absolute inset-0 bg-gradient-to-br from-cyan-950/30 via-[#050505] to-[#050505] z-0" />
               <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[size:36px_36px] opacity-25 z-0" aria-hidden="true" />
-              {/* Arte visual leve em CSS/SVG */}
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 220 220"
-                className="pointer-events-none absolute -right-4 -top-4 w-52 h-52 sm:w-64 sm:h-64 opacity-45 group-hover:opacity-75 transition-opacity duration-500 z-0"
-              >
-                <defs>
-                  <radialGradient id="eduCardGlow" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.35" />
-                    <stop offset="100%" stopColor="#22d3ee" stopOpacity="0" />
-                  </radialGradient>
-                </defs>
-                <circle cx="110" cy="110" r="95" fill="url(#eduCardGlow)" />
-                <circle cx="110" cy="110" r="78" fill="none" stroke="#22d3ee" strokeOpacity="0.22" strokeWidth="1" strokeDasharray="4 6" />
-                <circle cx="110" cy="110" r="52" fill="none" stroke="#38bdf8" strokeOpacity="0.35" strokeWidth="1.2" />
-                <circle cx="110" cy="110" r="26" fill="none" stroke="#22d3ee" strokeOpacity="0.5" strokeWidth="1.5" />
-              </svg>
+              <Suspense fallback={null}>
+                <SolucoesCard3D
+                  variant="educacao"
+                  className="absolute -right-4 sm:right-0 top-0 w-[72%] sm:w-[58%] md:w-[50%] h-[270px] sm:h-[300px] md:h-full opacity-95 group-hover:opacity-100 transition-opacity duration-500 [mask-image:radial-gradient(ellipse_90%_90%_at_55%_50%,black_60%,transparent_100%)]"
+                />
+              </Suspense>
 
-              <div className="relative z-10 p-6 sm:p-8 md:p-10 h-full flex flex-col justify-between pointer-events-none [&>*]:pointer-events-auto max-w-xl">
+              <div className="relative z-10 p-6 sm:p-8 md:p-10 h-full flex flex-col justify-between w-full lg:w-[62%] pointer-events-none [&>*]:pointer-events-auto">
                 <div className="flex items-center gap-3">
                   <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 group-hover:scale-110 transition-transform duration-500 shrink-0">
                     <GraduationCap className="w-6 h-6 sm:w-7 sm:h-7" />
@@ -284,28 +273,17 @@ export function Solucoes() {
             </SpotlightCard>
 
             {/* 7. ESTÚDIOS DE PODCAST - SPANS 6 COLS */}
-            <SpotlightCard className="col-span-1 lg:col-span-6 min-h-[380px] sm:min-h-[360px] group !p-0">
+            <SpotlightCard className="col-span-1 lg:col-span-6 min-h-[440px] sm:min-h-[400px] lg:h-[380px] group !p-0">
               <div className="absolute inset-0 bg-gradient-to-bl from-amber-950/30 via-[#050505] to-[#050505] z-0" />
               <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[size:36px_36px] opacity-25 z-0" aria-hidden="true" />
-              {/* Arte visual leve em CSS/SVG */}
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 220 220"
-                className="pointer-events-none absolute -right-4 -top-4 w-52 h-52 sm:w-64 sm:h-64 opacity-45 group-hover:opacity-75 transition-opacity duration-500 z-0"
-              >
-                <defs>
-                  <radialGradient id="podCardGlow" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stopColor="#f59e0b" stopOpacity="0.35" />
-                    <stop offset="100%" stopColor="#f59e0b" stopOpacity="0" />
-                  </radialGradient>
-                </defs>
-                <circle cx="110" cy="110" r="95" fill="url(#podCardGlow)" />
-                <circle cx="110" cy="110" r="76" fill="none" stroke="#f59e0b" strokeOpacity="0.2" strokeWidth="1" />
-                <circle cx="110" cy="110" r="52" fill="none" stroke="#fbbf24" strokeOpacity="0.35" strokeWidth="1.2" strokeDasharray="6 4" />
-                <circle cx="110" cy="110" r="28" fill="none" stroke="#f59e0b" strokeOpacity="0.55" strokeWidth="1.5" />
-              </svg>
+              <Suspense fallback={null}>
+                <SolucoesCard3D
+                  variant="podcasts"
+                  className="absolute -right-4 sm:right-0 top-0 w-[72%] sm:w-[58%] md:w-[50%] h-[270px] sm:h-[300px] md:h-full opacity-95 group-hover:opacity-100 transition-opacity duration-500 [mask-image:radial-gradient(ellipse_90%_90%_at_55%_50%,black_60%,transparent_100%)]"
+                />
+              </Suspense>
 
-              <div className="relative z-10 p-6 sm:p-8 md:p-10 h-full flex flex-col justify-between pointer-events-none [&>*]:pointer-events-auto max-w-xl">
+              <div className="relative z-10 p-6 sm:p-8 md:p-10 h-full flex flex-col justify-between w-full lg:w-[62%] pointer-events-none [&>*]:pointer-events-auto">
                 <div className="flex items-center gap-3">
                   <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 group-hover:scale-110 transition-transform duration-500 shrink-0">
                     <Radio className="w-6 h-6 sm:w-7 sm:h-7" />

@@ -9,6 +9,8 @@ export type SolucoesCardVariant =
   | "igrejas"
   | "qsys"
   | "bares"
+  | "educacao"
+  | "podcasts"
 
 // 1. Extruded Rounded Rectangle Slab
 function createRoundedRectSlabGeo(
@@ -310,6 +312,20 @@ export const SolucoesCard3D = memo(function SolucoesCard3D({
           accent: 0x38bdf8,
           softboxL: new THREE.Color(0.6, 3.2, 4.6),
           softboxR: new THREE.Color(0.8, 1.8, 4.0)
+        },
+        educacao: {
+          titanium: 0x18303e,
+          bezel: 0x2d536b,
+          accent: 0x22d3ee,
+          softboxL: new THREE.Color(0.5, 3.8, 4.6),
+          softboxR: new THREE.Color(0.7, 2.4, 4.4)
+        },
+        podcasts: {
+          titanium: 0x322518,
+          bezel: 0x553f28,
+          accent: 0xf59e0b,
+          softboxL: new THREE.Color(4.8, 3.0, 0.7),
+          softboxR: new THREE.Color(3.6, 1.6, 0.5)
         }
       }
 
@@ -952,6 +968,248 @@ export const SolucoesCard3D = memo(function SolucoesCard3D({
 
           accentMat.opacity =
             0.25 + hoverBlend * 0.35 + Math.max(0, Math.sin(t * 2.4)) * 0.18
+        }
+      }
+
+      // =========================================================================
+      // VARIANT 7: EDUCAÇÃO — Beamforming Ceiling Array + Auto-Tracking PTZ Pod
+      // =========================================================================
+      else if (variant === "educacao") {
+        rootGroup.position.set(isMobile ? 0.04 : 0.22, isMobile ? 0.1 : 0.02, 0)
+        rootGroup.scale.setScalar(isMobile ? 1.02 : 0.92)
+
+        const eduGroup = new THREE.Group()
+        rootGroup.add(eduGroup)
+
+        // Chamfered CNC Ceiling Tile Array
+        const tileGeo = track(createRoundedRectSlabGeo(1.7, 1.7, 0.14, 0.24, 0.03))
+        tileGeo.rotateX(Math.PI / 2)
+        const tileMesh = new THREE.Mesh(tileGeo, titaniumMat)
+        tileMesh.position.y = 0.55
+        eduGroup.add(tileMesh)
+
+        // Inner dark acoustic grille recess
+        const grilleGeo = track(createRoundedRectSlabGeo(1.36, 1.36, 0.05, 0.16, 0.015))
+        grilleGeo.rotateX(Math.PI / 2)
+        const grilleMesh = new THREE.Mesh(grilleGeo, darkGlassMat)
+        grilleMesh.position.y = 0.47
+        eduGroup.add(grilleMesh)
+
+        // 4x4 Instanced MEMS Beamforming Capsule Array
+        const capsuleGeo = track(new THREE.CylinderGeometry(0.055, 0.055, 0.045, 16))
+        const capsulesInst = track(new THREE.InstancedMesh(capsuleGeo, bezelMat, 16))
+        const dummy = new THREE.Object3D()
+        let idx = 0
+        for (let row = 0; row < 4; row++) {
+          for (let col = 0; col < 4; col++) {
+            const x = (col - 1.5) * 0.3
+            const z = (row - 1.5) * 0.3
+            dummy.position.set(x, 0.435, z)
+            dummy.rotation.set(0, 0, 0)
+            dummy.scale.set(1, 1, 1)
+            dummy.updateMatrix()
+            capsulesInst.setMatrixAt(idx++, dummy.matrix)
+          }
+        }
+        capsulesInst.instanceMatrix.needsUpdate = true
+        eduGroup.add(capsulesInst)
+
+        // Perimeter Cyan LED Status Ring
+        const statusRingGeo = track(new THREE.TorusGeometry(0.62, 0.014, 12, 48))
+        statusRingGeo.rotateX(Math.PI / 2)
+        const statusRing = new THREE.Mesh(statusRingGeo, accentMat)
+        statusRing.position.y = 0.42
+        eduGroup.add(statusRing)
+
+        // Dual Pulsing Beamforming Acoustic Coverage Rings
+        const waveMat1 = track(
+          new THREE.MeshBasicMaterial({
+            color: pal.accent,
+            transparent: true,
+            opacity: 0.45
+          })
+        )
+        const waveMat2 = track(
+          new THREE.MeshBasicMaterial({
+            color: 0x38bdf8,
+            transparent: true,
+            opacity: 0.3
+          })
+        )
+        const waveGeo1 = track(new THREE.TorusGeometry(0.55, 0.012, 12, 48))
+        waveGeo1.rotateX(Math.PI / 2)
+        const waveRing1 = new THREE.Mesh(waveGeo1, waveMat1)
+        eduGroup.add(waveRing1)
+
+        const waveGeo2 = track(new THREE.TorusGeometry(0.55, 0.01, 12, 48))
+        waveGeo2.rotateX(Math.PI / 2)
+        const waveRing2 = new THREE.Mesh(waveGeo2, waveMat2)
+        eduGroup.add(waveRing2)
+
+        // Suspended PTZ Auto-Tracking Gimbal Camera Pod
+        const stemGeo = track(new THREE.CylinderGeometry(0.06, 0.07, 0.34, 20))
+        const stemMesh = new THREE.Mesh(stemGeo, bezelMat)
+        stemMesh.position.set(0, 0.25, 0)
+        eduGroup.add(stemMesh)
+
+        const gimbalGroup = new THREE.Group()
+        gimbalGroup.position.set(0, -0.02, 0)
+        eduGroup.add(gimbalGroup)
+
+        const podGeo = track(new THREE.SphereGeometry(0.28, 28, 22))
+        const podMesh = new THREE.Mesh(podGeo, bezelMat)
+        gimbalGroup.add(podMesh)
+
+        const barrelGeo = track(new THREE.CylinderGeometry(0.14, 0.16, 0.24, 24))
+        barrelGeo.rotateX(Math.PI / 2)
+        const barrelMesh = new THREE.Mesh(barrelGeo, titaniumMat)
+        barrelMesh.position.set(0, -0.01, 0.24)
+        gimbalGroup.add(barrelMesh)
+
+        const lensGeo = track(new THREE.CircleGeometry(0.11, 24))
+        const lensMesh = new THREE.Mesh(lensGeo, darkGlassMat)
+        lensMesh.position.set(0, -0.01, 0.365)
+        gimbalGroup.add(lensMesh)
+
+        const irisGeo = track(new THREE.TorusGeometry(0.12, 0.012, 12, 32))
+        const irisMesh = new THREE.Mesh(irisGeo, accentMat)
+        irisMesh.position.set(0, -0.01, 0.365)
+        gimbalGroup.add(irisMesh)
+
+        animateVariant = (t, hoverBlend, px, py) => {
+          eduGroup.rotation.y = -0.45 + Math.sin(t * 0.4) * 0.18 + px * 0.16
+          eduGroup.rotation.x = 0.28 + py * 0.08
+          eduGroup.position.y = Math.sin(t * 1.1) * 0.045
+
+          // Smooth VisionSuite presenter tracking sweep
+          gimbalGroup.rotation.y = Math.sin(t * 0.95) * (0.42 + hoverBlend * 0.22) + px * 0.25
+          gimbalGroup.rotation.x = 0.14 + Math.cos(t * 0.7) * 0.08
+
+          const p1 = (t * 0.42) % 1
+          const p2 = (t * 0.42 + 0.5) % 1
+          waveRing1.position.y = 0.38 - p1 * 0.85
+          waveRing1.scale.setScalar(0.55 + p1 * 1.15)
+          waveMat1.opacity = Math.sin(p1 * Math.PI) * (0.38 + hoverBlend * 0.28)
+
+          waveRing2.position.y = 0.38 - p2 * 0.85
+          waveRing2.scale.setScalar(0.55 + p2 * 1.15)
+          waveMat2.opacity = Math.sin(p2 * Math.PI) * (0.32 + hoverBlend * 0.24)
+
+          accentMat.opacity = 0.5 + hoverBlend * 0.35 + Math.sin(t * 2.1) * 0.1
+        }
+      }
+
+      // =========================================================================
+      // VARIANT 8: PODCASTS — Broadcast Studio Mic + Shockmount + ON AIR Tally
+      // =========================================================================
+      else if (variant === "podcasts") {
+        rootGroup.position.set(isMobile ? -0.12 : 0.02, isMobile ? -0.32 : -0.02, 0)
+        rootGroup.scale.setScalar(isMobile ? 0.84 : 0.92)
+
+        const podGroup = new THREE.Group()
+        rootGroup.add(podGroup)
+
+        // Machined Broadcast Microphone Body
+        const bodyGeo = track(new THREE.CylinderGeometry(0.28, 0.25, 1.05, 32))
+        const bodyMesh = new THREE.Mesh(bodyGeo, titaniumMat)
+        bodyMesh.position.y = -0.14
+        podGroup.add(bodyMesh)
+
+        // Acoustic Mesh Capsule Head
+        const headGeo = track(new THREE.CylinderGeometry(0.265, 0.28, 0.62, 32))
+        const headMesh = new THREE.Mesh(headGeo, darkGlassMat)
+        headMesh.position.y = 0.64
+        podGroup.add(headMesh)
+
+        const domeGeo = track(new THREE.SphereGeometry(0.265, 32, 18, 0, Math.PI * 2, 0, Math.PI / 2))
+        const domeMesh = new THREE.Mesh(domeGeo, darkGlassMat)
+        domeMesh.position.y = 0.95
+        podGroup.add(domeMesh)
+
+        // 4 Precision Grille Rings around Capsule
+        const grilleRingGeo = track(new THREE.TorusGeometry(0.275, 0.014, 12, 36))
+        grilleRingGeo.rotateX(Math.PI / 2)
+        for (let i = 0; i < 4; i++) {
+          const ring = new THREE.Mesh(grilleRingGeo, bezelMat)
+          ring.position.y = 0.42 + i * 0.165
+          podGroup.add(ring)
+        }
+
+        // Bottom XLR Collar
+        const collarGeo = track(new THREE.CylinderGeometry(0.22, 0.17, 0.22, 24))
+        const collarMesh = new THREE.Mesh(collarGeo, bezelMat)
+        collarMesh.position.y = -0.76
+        podGroup.add(collarMesh)
+
+        // Dual CNC Shockmount Rings
+        const shockGeo = track(new THREE.TorusGeometry(0.56, 0.032, 16, 48))
+        shockGeo.rotateX(Math.PI / 2)
+        const shockTop = new THREE.Mesh(shockGeo, bezelMat)
+        shockTop.position.y = 0.08
+        podGroup.add(shockTop)
+
+        const shockBot = new THREE.Mesh(shockGeo, bezelMat)
+        shockBot.position.y = -0.34
+        podGroup.add(shockBot)
+
+        // U-Yoke Mount Arms
+        const armGeo = track(new THREE.BoxGeometry(0.08, 0.85, 0.12))
+        const armL = new THREE.Mesh(armGeo, titaniumMat)
+        armL.position.set(-0.62, -0.36, 0)
+        podGroup.add(armL)
+        const armR = new THREE.Mesh(armGeo, titaniumMat)
+        armR.position.set(0.62, -0.36, 0)
+        podGroup.add(armR)
+
+        const yokeBaseGeo = track(new THREE.BoxGeometry(1.32, 0.08, 0.14))
+        const yokeBase = new THREE.Mesh(yokeBaseGeo, titaniumMat)
+        yokeBase.position.set(0, -0.78, 0)
+        podGroup.add(yokeBase)
+
+        // Pulsing Red ON AIR Tally Ring
+        const tallyMat = track(
+          new THREE.MeshBasicMaterial({
+            color: 0xef4444,
+            transparent: true,
+            opacity: 0.9
+          })
+        )
+        const tallyGeo = track(new THREE.TorusGeometry(0.282, 0.018, 12, 40))
+        tallyGeo.rotateX(Math.PI / 2)
+        const tallyRing = new THREE.Mesh(tallyGeo, tallyMat)
+        tallyRing.position.y = 0.34
+        podGroup.add(tallyRing)
+
+        // Amber Orbital Acoustic Ring
+        const orbitGeo = track(new THREE.TorusGeometry(0.95, 0.011, 12, 64))
+        const orbitRing = new THREE.Mesh(orbitGeo, accentMat)
+        orbitRing.rotation.x = Math.PI / 2.6
+        orbitRing.position.y = 0.22
+        podGroup.add(orbitRing)
+
+        // 5 Live 3D Audio VU Meter Bars floating beside the mic
+        const vuBarGeo = track(new THREE.BoxGeometry(0.065, 0.52, 0.04))
+        const vuBars: THREE.Mesh[] = []
+        for (let i = 0; i < 5; i++) {
+          const bar = new THREE.Mesh(vuBarGeo, accentMat)
+          bar.position.set(0.74 + i * 0.095, 0.25, -0.1)
+          podGroup.add(bar)
+          vuBars.push(bar)
+        }
+
+        animateVariant = (t, hoverBlend, px, py) => {
+          podGroup.rotation.y = -0.35 + Math.sin(t * 0.55) * 0.2 + px * 0.18
+          podGroup.rotation.x = 0.12 + Math.cos(t * 0.45) * 0.06 + py * 0.1
+          podGroup.position.y = Math.sin(t * 1.15) * 0.05
+
+          orbitRing.rotation.z = t * 0.5
+          tallyMat.opacity = 0.42 + (Math.sin(t * 3.8) * 0.5 + 0.5) * 0.58
+          accentMat.opacity = 0.42 + hoverBlend * 0.35 + Math.sin(t * 2.2) * 0.12
+
+          for (let i = 0; i < vuBars.length; i++) {
+            const level = 0.28 + Math.abs(Math.sin(t * (2.6 + i * 0.7) + i * 1.1)) * (0.72 + hoverBlend * 0.35)
+            vuBars[i].scale.y = level
+          }
         }
       }
 
