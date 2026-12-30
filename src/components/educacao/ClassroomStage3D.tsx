@@ -228,8 +228,8 @@ export const ClassroomStage3D = memo(function ClassroomStage3D({ scenario }: Cla
     if (!container) return
 
     if (
-      typeof navigator !== "undefined" &&
-      /ReactSnap|Prerender|HeadlessChrome/i.test(navigator.userAgent)
+      Boolean(window.__SONUS_PRERENDER__) ||
+      (typeof navigator !== "undefined" && /ReactSnap|Prerender/i.test(navigator.userAgent))
     ) {
       return
     }
@@ -244,7 +244,7 @@ export const ClassroomStage3D = memo(function ClassroomStage3D({ scenario }: Cla
     }
 
     const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)
-    const maxDpr = isMobile ? 1.5 : 2.0
+    const maxDpr = isMobile ? 1.35 : 2.0
 
     const rect = container.getBoundingClientRect()
     let width = Math.max(1, Math.round(rect.width || container.clientWidth || 640))
@@ -866,6 +866,7 @@ export const ClassroomStage3D = memo(function ClassroomStage3D({ scenario }: Cla
 
       <div
         ref={containerRef}
+        style={{ touchAction: "pan-y" }}
         className={`w-full h-full transition-opacity duration-700 ${
           webglReady ? "opacity-100" : "opacity-0"
         }`}

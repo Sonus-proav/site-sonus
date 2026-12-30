@@ -1,4 +1,4 @@
-import { memo, useEffect, useMemo, useRef, useState } from "react"
+import { Component, memo, useEffect, useMemo, useRef, useState, type ReactNode } from "react"
 import { Canvas, useFrame } from "@react-three/fiber"
 import { ContactShadows, Environment, Lightformer, OrbitControls } from "@react-three/drei"
 import * as THREE from "three"
@@ -760,6 +760,22 @@ function StudioBlueprintFallback({ activeSpeaker }: { activeSpeaker: SpeakerTarg
   )
 }
 
+class StudioWebGLErrorBoundary extends Component<
+  { fallback: ReactNode; children: ReactNode },
+  { failed: boolean }
+> {
+  state = { failed: false }
+
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+
+  render() {
+    if (this.state.failed) return this.props.fallback
+    return this.props.children
+  }
+}
+
 export const PodcastStudio3D = memo(function PodcastStudio3D() {
   const wrapRef = useRef<HTMLDivElement>(null)
   const inView = useInView(wrapRef, "150px")
@@ -768,8 +784,10 @@ export const PodcastStudio3D = memo(function PodcastStudio3D() {
     () => typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches,
     []
   )
-  const isHeadless = useMemo(
-    () => typeof navigator !== "undefined" && /HeadlessChrome|Prerender|ReactSnap/i.test(navigator.userAgent),
+  const isPrerender = useMemo(
+    () =>
+      (typeof window !== "undefined" && Boolean(window.__SONUS_PRERENDER__)) ||
+      (typeof navigator !== "undefined" && /Prerender|ReactSnap/i.test(navigator.userAgent)),
     []
   )
 
@@ -778,8 +796,7 @@ export const PodcastStudio3D = memo(function PodcastStudio3D() {
   const [outputFormat, setOutputFormat] = useState<OutputAspect>("9:16")
   const [wordStep, setWordStep] = useState(0)
   const [hasInteracted, setHasInteracted] = useState(false)
-  const [mobile3DEnabled, setMobile3DEnabled] = useState(false)
-  const showWebGL = !isHeadless && perfTier !== "low" && (!isCoarse || mobile3DEnabled)
+  const showWebGL = !isPrerender && perfTier !== "low"
 
   const activeMeta = SPEAKER_META[activeSpeaker]
 
@@ -889,26 +906,17 @@ export const PodcastStudio3D = memo(function PodcastStudio3D() {
           {!showWebGL ? (
             <StudioBlueprintFallback activeSpeaker={activeSpeaker} />
           ) : (
-            <Canvas
-              dpr={isCoarse ? [1, 1.25] : [1, 1.5]}
-              frameloop={inView ? "always" : "never"}
-              camera={{ position: isCoarse ? [0, 4.1, 6.9] : [0, 3.65, 5.8], fov: isCoarse ? 50 : 38 }}
-              gl={{ antialias: true, powerPreference: "high-performance", alpha: true }}
-              style={{ touchAction: "pan-y" }}
-            >
-              <StudioScene3D activeSpeaker={activeSpeaker} isCoarse={isCoarse} />
-            </Canvas>
-          )}
-
-          {isCoarse && perfTier !== "low" && !isHeadless && !mobile3DEnabled && (
-            <button
-              type="button"
-              onClick={() => setMobile3DEnabled(true)}
-              className="absolute top-3 right-3 z-20 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/75 hover:bg-black border border-amber-400/35 text-[10px] font-mono text-amber-200 transition-colors cursor-pointer"
-            >
-              <Rotate3D className="w-3 h-3 text-amber-400" />
-              Ativar 3D Interativo
-            </button>
+            <StudioWebGLErrorBoundary fallback={<StudioBlueprintFallback activeSpeaker={activeSpeaker} />}>
+              <Canvas
+                dpr={isCoarse ? [1, 1.25] : [1, 1.5]}
+                frameloop={inView ? "always" : "never"}
+                camera={{ position: isCoarse ? [0, 4.1, 6.9] : [0, 3.65, 5.8], fov: isCoarse ? 50 : 38 }}
+                gl={{ antialias: true, powerPreference: "high-performance", alpha: true }}
+                style={{ touchAction: "pan-y" }}
+              >
+                <StudioScene3D activeSpeaker={activeSpeaker} isCoarse={isCoarse} />
+              </Canvas>
+            </StudioWebGLErrorBoundary>
           )}
 
           {/* Dica de primeira interação (some após o primeiro clique) */}

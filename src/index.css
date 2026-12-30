@@ -396,134 +396,27 @@
   }
 
 /* =======================================
-   Mobile Performance Tweaks
+   Mobile Performance Tweaks (Calibrado — 60 FPS sem matar animações nem cores)
    ======================================= */
-/* Oculta os orbs gigantes que destroem a GPU do mobile */
-.mobile-device [class*="blur-\[120px\]"],
-.mobile-device [class*="blur-\[100px\]"],
-.mobile-device [class*="blur-\[80px\]"] {
-  display: none !important;
+/* Limita blurs gigantes no mobile em vez de apagá-los completamente */
+.mobile-device [class*="blur-\[150px\]"],
+.mobile-device [class*="blur-\[120px\]"] {
+  filter: blur(64px) !important;
 }
 
-/* Desabilita text-shadow pesados e brilhos de mouse em SpotlightCards no mobile */
+/* Desabilita brilhos dependentes de hover/mouse no toque */
 .mobile-device .spotlight-glow {
   display: none !important;
 }
-
-/* Simplifica a renderização 3D - remove transformações de hover muito complexas */
 .mobile-device [class*="hover\:scale"] {
   transform: none !important;
-  transition: none !important;
 }
 
-/* Desativa as ondas sonoras animadas por GPU no mobile */
-.mobile-device .animate-gpu-soundwave {
-  animation: none !important;
-  opacity: 0.1 !important;
-}
-
-/* Remove ALL backdrop-blur on mobile */
-.mobile-device .backdrop-blur-md,
-.mobile-device .backdrop-blur-lg,
-.mobile-device .backdrop-blur-sm,
-.mobile-device .backdrop-blur-xl,
-.mobile-device .backdrop-blur-2xl,
-.mobile-device .backdrop-blur {
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  background-color: rgba(9, 9, 11, 0.95) !important;
-}
-
-/* Pause all heavy infinite animations */
-.mobile-device .animate-float-slow,
-.mobile-device .animate-float-slow-reverse,
-.mobile-device .animate-pulse,
-.mobile-device .animate-spin-slow {
-  animation: none !important;
-}
-
-/* Force hardware acceleration and disable will-change on mobile */
-.mobile-device * {
-  will-change: auto !important;
-}
-
-/* =======================================================================
-   EXTREME MOBILE / LOW PERFORMANCE OVERRIDES
-   Disables heavy GPU tasks (mix-blend-mode, blur-150px, backdrop-blur, 3D)
-   on devices tagged with .mobile-device or .reduced-perf
-======================================================================= */
-
+/* Reduz custo de backdrop-blur em vidro sem escurecer pills/badges coloridos */
 .mobile-device .glass-card,
 .mobile-device .glass-card-strong {
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  background-color: rgba(9, 9, 11, 0.98) !important;
-}
-
-.mobile-device [class*="backdrop-blur"] {
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
-
-.mobile-device [class*="blur-\[150px\]"],
-.reduced-perf [class*="blur-\[150px\]"] {
-  display: none !important;
-}
-
-.mobile-device [class*="mix-blend-screen"],
-.mobile-device [class*="mix-blend-overlay"] {
-  mix-blend-mode: normal !important;
-  opacity: 0.1 !important; /* fallback to just faint opacity */
-}
-
-
-
-
-
-/* Pause extreme animations on mobile */
-.mobile-device .animate-pulse,
-.mobile-device .animate-gpu-soundwave {
-  animation: none !important;
-}
-
-
-/* =======================================================================
-   EXTREME MOBILE / LOW PERFORMANCE OVERRIDES
-   Disables heavy GPU tasks (mix-blend-mode, blur-150px, backdrop-blur, 3D)
-   on devices tagged with .mobile-device or .reduced-perf
-======================================================================= */
-
-.mobile-device .glass-card,
-.mobile-device .glass-card-strong {
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  background-color: rgba(9, 9, 11, 0.98) !important;
-}
-
-.mobile-device [class*="backdrop-blur"] {
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
-
-.mobile-device [class*="blur-\[150px\]"],
-.reduced-perf [class*="blur-\[150px\]"] {
-  display: none !important;
-}
-
-.mobile-device [class*="mix-blend-screen"],
-.mobile-device [class*="mix-blend-overlay"] {
-  mix-blend-mode: normal !important;
-  opacity: 0.1 !important; /* fallback to just faint opacity */
-}
-
-
-
-
-
-/* Pause extreme animations on mobile */
-.mobile-device .animate-pulse,
-.mobile-device .animate-gpu-soundwave {
-  animation: none !important;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 
 /* Esconde o botao do whatsapp flutuante quando a StickyCtaBar estiver visivel */

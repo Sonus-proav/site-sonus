@@ -31,26 +31,30 @@ function hasHardwareWebGL(): boolean {
 export function getPerfTier(): PerfTier {
   if (cached) return cached
   if (typeof window === "undefined" || typeof navigator === "undefined") return "low"
+  if (window.__SONUS_PRERENDER__) return "low"
 
   const nav = navigator as Navigator & {
     deviceMemory?: number
     connection?: { saveData?: boolean; effectiveType?: string }
   }
 
+  const hasDeviceMemory = typeof nav.deviceMemory === "number"
+  const memory = hasDeviceMemory ? nav.deviceMemory! : 4
   const cores = nav.hardwareConcurrency || 4
-  const memory = nav.deviceMemory ?? 4 // Safari/Firefox não expõem: assume 4GB
   const effectiveType = nav.connection?.effectiveType ?? ""
   const saveData = !!nav.connection?.saveData || /(^|-)(2g|3g)$/.test(effectiveType)
   const reducedMotion = !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
   const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(nav.userAgent)
   const forcedLite = document.documentElement.classList.contains("reduced-perf")
+  const isTrulyWeakMobile = isMobile && ((hasDeviceMemory && memory <= 2) || cores <= 2)
 
   let tier: PerfTier
-  
-  // Evita carregar/executar WebGL pesado em mobile modesto, sem GPU de hardware, economia de dados ou reduced motion.
-  if (!hasHardwareWebGL() || saveData || reducedMotion || forcedLite || (isMobile && (memory <= 4 || cores <= 4))) {
+
+  // Só cai para "low" quando realmente não há GPU de hardware, economia de dados,
+  // movimento reduzido ou Android comprovadamente de entrada (<=2GB RAM ou <=2 cores).
+  if (!hasHardwareWebGL() || saveData || reducedMotion || forcedLite || isTrulyWeakMobile) {
     tier = "low"
-  } else if (isMobile || memory < 4 || cores <= 4) {
+  } else if (isMobile || (hasDeviceMemory && memory < 4) || cores <= 4) {
     tier = "medium"
   } else {
     tier = "high"

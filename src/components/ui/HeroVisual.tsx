@@ -384,7 +384,7 @@ export function HeroVisual() {
     const isReducedPerf =
       typeof document !== "undefined" &&
       document.documentElement.classList.contains("reduced-perf")
-    const maxDpr = isReducedPerf ? 1.0 : 1.75
+    const maxDpr = isReducedPerf ? 1.0 : isMobileDevice ? 1.35 : 1.75
 
     let renderer: THREE.WebGLRenderer
     try {
@@ -880,7 +880,7 @@ export function HeroVisual() {
           startLoop()
         }
       },
-      { threshold: isMobileDevice ? 0.25 : 0.05 }
+      { threshold: isMobileDevice ? 0.05 : 0.05 }
     )
     observer.observe(wrapper)
 

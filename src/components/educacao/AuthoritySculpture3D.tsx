@@ -1,4 +1,4 @@
-import { memo, useEffect, useRef } from "react"
+import { memo, useEffect, useRef, useState } from "react"
 import * as THREE from "three"
 import { getPerfTier } from "@/lib/devicePerf"
 import { fitFov } from "@/lib/fitFov"
@@ -123,22 +123,21 @@ function createPrecisionDialTexture(maxAnisotropy: number): THREE.CanvasTexture 
 
 export const AuthoritySculpture3D = memo(function AuthoritySculpture3D() {
   const containerRef = useRef<HTMLDivElement | null>(null)
+  const [webglReady, setWebglReady] = useState(false)
 
   useEffect(() => {
     const container = containerRef.current
     if (!container) return
 
     if (
-      typeof navigator !== "undefined" &&
-      /ReactSnap|Prerender|HeadlessChrome/i.test(navigator.userAgent)
+      Boolean(window.__SONUS_PRERENDER__) ||
+      (typeof navigator !== "undefined" && /ReactSnap|Prerender/i.test(navigator.userAgent))
     ) {
       return
     }
 
     const tier = getPerfTier()
-    const isMobile =
-      window.innerWidth < 768 || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)
-    if (tier === "low" || isMobile) return
+    if (tier === "low") return
 
     const disposables: { dispose: () => void }[] = []
     const track = <T extends { dispose: () => void }>(item: T): T => {
@@ -146,7 +145,12 @@ export const AuthoritySculpture3D = memo(function AuthoritySculpture3D() {
       return item
     }
 
-    const maxDpr = 2.0
+    const isMobile =
+      window.innerWidth < 768 || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)
+    const isReducedPerf =
+      typeof document !== "undefined" &&
+      document.documentElement.classList.contains("reduced-perf")
+    const maxDpr = isReducedPerf ? 1.0 : isMobile ? 1.35 : 2.0
 
     const rect = container.getBoundingClientRect()
     let width = Math.max(1, Math.round(rect.width || container.clientWidth || 320))
@@ -457,6 +461,7 @@ export const AuthoritySculpture3D = memo(function AuthoritySculpture3D() {
     document.addEventListener("visibilitychange", onVis)
 
     renderer.render(scene, camera)
+    setWebglReady(true)
     start()
 
     return () => {
@@ -471,7 +476,43 @@ export const AuthoritySculpture3D = memo(function AuthoritySculpture3D() {
     }
   }, [])
 
-  return <div ref={containerRef} className="w-full h-52 sm:h-60 select-none pointer-events-none" />
+  return (
+    <div className="relative w-full h-52 sm:h-60 select-none pointer-events-none flex items-center justify-center">
+      <div
+        aria-hidden={webglReady}
+        className={`absolute inset-0 flex items-center justify-center transition-opacity duration-700 ${
+          webglReady ? "opacity-0" : "opacity-100"
+        }`}
+      >
+        <svg
+          viewBox="0 0 220 220"
+          className="w-40 h-40 sm:w-48 sm:h-48 opacity-85"
+          fill="none"
+          aria-hidden="true"
+        >
+          <defs>
+            <radialGradient id="authSculptGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.32" />
+              <stop offset="65%" stopColor="#3b82f6" stopOpacity="0.1" />
+              <stop offset="100%" stopColor="#050505" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+          <circle cx="110" cy="110" r="98" fill="url(#authSculptGlow)" />
+          <circle cx="110" cy="110" r="76" stroke="#22d3ee" strokeOpacity="0.28" strokeWidth="1" />
+          <circle cx="110" cy="110" r="56" stroke="#60a5fa" strokeOpacity="0.45" strokeWidth="1.5" strokeDasharray="8 6" />
+          <circle cx="110" cy="110" r="34" stroke="#67e8f9" strokeOpacity="0.7" strokeWidth="1.2" />
+          <polygon points="110,82 134,110 110,138 86,110" stroke="#22d3ee" strokeOpacity="0.85" strokeWidth="1.4" fill="rgba(34,211,238,0.12)" />
+          <circle cx="110" cy="110" r="5" fill="#67e8f9" />
+        </svg>
+      </div>
+      <div
+        ref={containerRef}
+        className={`relative z-10 w-full h-full transition-opacity duration-700 ${
+          webglReady ? "opacity-100" : "opacity-0"
+        }`}
+      />
+    </div>
+  )
 })
 
 export default AuthoritySculpture3D

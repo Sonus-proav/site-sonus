@@ -59,7 +59,7 @@ export const SolucoesHero3D = memo(function SolucoesHero3D() {
     const isReducedPerf =
       typeof document !== "undefined" &&
       document.documentElement.classList.contains("reduced-perf")
-    const maxDpr = isReducedPerf ? 1.0 : 1.75
+    const maxDpr = isReducedPerf ? 1.0 : isMobile ? 1.35 : 1.75
 
     let renderer: THREE.WebGLRenderer
     try {
@@ -308,7 +308,7 @@ export const SolucoesHero3D = memo(function SolucoesHero3D() {
           startLoop()
         }
       },
-      { threshold: isMobile ? 0.25 : 0.02 }
+      { threshold: 0.05 }
     )
     visibilityObserver.observe(container)
 

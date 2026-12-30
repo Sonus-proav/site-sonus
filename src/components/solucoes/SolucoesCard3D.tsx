@@ -182,15 +182,19 @@ export const SolucoesCard3D = memo(function SolucoesCard3D({
     const container = containerRef.current
     if (!container) return
 
-    if (typeof navigator !== "undefined" && /ReactSnap|Prerender/i.test(navigator.userAgent)) {
+    if (
+      Boolean(window.__SONUS_PRERENDER__) ||
+      (typeof navigator !== "undefined" && /ReactSnap|Prerender/i.test(navigator.userAgent))
+    ) {
+      return
+    }
+
+    if (getPerfTier() === "low") {
       return
     }
 
     const isMobileViewport =
       window.innerWidth < 768 || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)
-    if (getPerfTier() === "low" || isMobileViewport) {
-      return
-    }
 
     let cleanupScene: (() => void) | null = null
     let booted = false
@@ -215,7 +219,7 @@ export const SolucoesCard3D = memo(function SolucoesCard3D({
       const isReducedPerf =
         typeof document !== "undefined" &&
         document.documentElement.classList.contains("reduced-perf")
-      const maxDpr = isReducedPerf ? 1.0 : 1.75
+      const maxDpr = isReducedPerf ? 1.0 : isMobile ? 1.25 : 1.75
 
       const scene = new THREE.Scene()
       const camera = new THREE.PerspectiveCamera(32, width / height, 0.5, 25)
@@ -1004,7 +1008,7 @@ export const SolucoesCard3D = memo(function SolucoesCard3D({
             startLoop()
           }
         },
-        { threshold: isMobile ? 0.35 : 0.02 }
+        { threshold: isMobile ? 0.05 : 0.02 }
       )
       visibilityObserver.observe(container)
 
@@ -1104,18 +1108,33 @@ export const SolucoesCard3D = memo(function SolucoesCard3D({
         }
         renderer.domElement.removeEventListener("webglcontextlost", onContextLost)
         disposables.forEach((d) => d.dispose())
+        try {
+          renderer.forceContextLoss()
+        } catch {
+          /* noop */
+        }
         renderer.dispose()
+        if (renderer.domElement.parentNode === container) {
+          container.removeChild(renderer.domElement)
+        }
       }
     }
 
+    // No mobile (limite iOS Safari de ~8 contextos WebGL simultâneos), recicla o contexto ao sair da viewport.
     const bootObserver = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          bootObserver.disconnect()
           bootScene()
+          if (!isMobileViewport) {
+            bootObserver.disconnect()
+          }
+        } else if (isMobileViewport && cleanupScene) {
+          cleanupScene()
+          cleanupScene = null
+          booted = false
         }
       },
-      { rootMargin: "350px 0px" }
+      { rootMargin: isMobileViewport ? "220px 0px" : "350px 0px" }
     )
     bootObserver.observe(container)
 
