@@ -422,7 +422,7 @@ export const AutonomousPipeline = memo(function AutonomousPipeline() {
                     ))}
                   </div>
 
-                  <div className="text-xs text-zinc-400 font-mono flex items-center justify-between pt-2 border-t border-white/5">
+                  <div className="text-xs text-zinc-400 font-mono flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 pt-2 border-t border-white/5">
                     <span>Clique no botão acima para testar o acionamento</span>
                     <span className="text-emerald-400">{roomArmed ? "SALA PRONTA EM 1.8s" : "ESPERA"}</span>
                   </div>

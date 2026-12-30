@@ -1,6 +1,6 @@
-import { Suspense, useMemo, useRef, type ReactNode } from "react"
+import { useEffect, useMemo, useRef, type ReactNode } from "react"
 import { Canvas, useFrame } from "@react-three/fiber"
-import { Environment, Float, Lightformer, PresentationControls, Sparkles, Text } from "@react-three/drei"
+import { Environment, Float, Lightformer, PresentationControls, Sparkles } from "@react-three/drei"
 import * as THREE from "three"
 import { useInView } from "./useInView"
 
@@ -34,6 +34,32 @@ function Shield() {
     return g
   }, [])
 
+  const labelTexture = useMemo(() => {
+    const canvas = document.createElement("canvas")
+    canvas.width = 512
+    canvas.height = 160
+    const ctx = canvas.getContext("2d")
+    if (ctx) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height)
+      ctx.shadowColor = "rgba(158, 197, 255, 0.8)"
+      ctx.shadowBlur = 12
+      ctx.fillStyle = "#ffffff"
+      ctx.font = 'bold 96px "Outfit", system-ui, sans-serif'
+      ctx.textAlign = "center"
+      ctx.textBaseline = "middle"
+      ctx.fillText("3 ANOS", canvas.width / 2, canvas.height / 2)
+    }
+    const tex = new THREE.CanvasTexture(canvas)
+    tex.colorSpace = THREE.SRGBColorSpace
+    return tex
+  }, [])
+
+  useEffect(() => {
+    return () => {
+      labelTexture.dispose()
+    }
+  }, [labelTexture])
+
   useFrame(({ clock }) => {
     const t = clock.getElapsedTime()
     if (swing.current) swing.current.rotation.y = Math.sin(t * 0.6) * 0.35
@@ -64,20 +90,10 @@ function Shield() {
           </mesh>
         </group>
 
-        <Suspense fallback={null}>
-          <Text
-            position={[0, -0.78, 0.3]}
-            fontSize={0.36}
-            letterSpacing={0.06}
-            color="#ffffff"
-            outlineWidth={0.014}
-            outlineColor="#ffffff"
-            anchorX="center"
-            anchorY="middle"
-          >
-            3 ANOS
-          </Text>
-        </Suspense>
+        <mesh position={[0, -0.78, 0.305]}>
+          <planeGeometry args={[1.7, 0.54]} />
+          <meshBasicMaterial map={labelTexture} transparent depthWrite={false} />
+        </mesh>
       </group>
 
       {/* Órbita dourada com 3 esferas (uma por ano de garantia) */}

@@ -440,8 +440,8 @@ export const SolucoesCard3D = memo(function SolucoesCard3D({
       // VARIANT 1: PLENARIOS — Bespoke Machined Titanium PTZ Optical Turret
       // =========================================================================
       if (variant === "plenarios") {
-        rootGroup.position.set(isMobile ? 0.05 : 0.15, isMobile ? 0.16 : -0.05, 0)
-        rootGroup.scale.setScalar(isMobile ? 1.05 : 1.0)
+        rootGroup.position.set(isMobile ? 0.02 : 0.15, isMobile ? -0.16 : -0.05, 0)
+        rootGroup.scale.setScalar(isMobile ? 0.92 : 1.0)
 
         // Base Pedestal Slab
         const baseGeo = track(createRoundedRectSlabGeo(1.75, 0.22, 1.35, 0.25, 0.03))
@@ -541,7 +541,7 @@ export const SolucoesCard3D = memo(function SolucoesCard3D({
       // VARIANT 2: CORPORATIVO — Telepresence Titanium Monolith & Beamforming Bar
       // =========================================================================
       else if (variant === "corporativo") {
-        rootGroup.position.set(isMobile ? 0 : -0.08, 0.12, 0)
+        rootGroup.position.set(isMobile ? -0.14 : -0.08, 0.12, 0)
         rootGroup.scale.setScalar(isMobile ? 0.85 : 0.68)
 
         // Main Beveled Display Monolith

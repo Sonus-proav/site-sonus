@@ -90,11 +90,11 @@ export function Solucoes() {
               </Suspense>
 
               <div className="relative z-10 p-6 sm:p-10 md:p-14 h-full flex flex-col justify-between w-full lg:w-[62%] pointer-events-none [&>*]:pointer-events-auto">
-                <div className="flex items-center gap-3 sm:gap-4 max-w-[calc(100%-190px)] sm:max-w-none">
+                <div className="flex items-center gap-3 sm:gap-4 max-w-none">
                   <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 shadow-[0_0_30px_rgba(6,182,212,0.15)] group-hover:scale-110 transition-transform duration-500 shrink-0">
                     <Vote className="w-6 h-6 sm:w-8 sm:h-8" />
                   </div>
-                  <span className="text-cyan-400 text-[10px] sm:text-xs font-bold uppercase tracking-widest leading-tight">Executivo &amp; Legislativo</span>
+                  <span className="text-cyan-400 text-[10px] sm:text-xs font-bold uppercase tracking-widest leading-tight whitespace-nowrap">Executivo &amp; Legislativo</span>
                 </div>
                 
                 <div className="mt-auto pt-6 sm:pt-0 relative z-10">

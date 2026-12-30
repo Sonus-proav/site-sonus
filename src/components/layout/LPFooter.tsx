@@ -18,7 +18,7 @@ const LINKS = [
 
 export function LPFooter() {
   return (
-    <footer className="relative z-10 overflow-hidden bg-gradient-to-b from-[#0a0b10] via-[#050608] to-black pt-20 pb-10">
+    <footer className="relative z-10 overflow-hidden bg-gradient-to-b from-[#0a0b10] via-[#050608] to-black pt-20 pb-24 md:pb-10">
       {/* Glowing hairline separator */}
       <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-cyan-400/40 to-transparent" />
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[60%] max-w-2xl h-20 bg-[radial-gradient(ellipse_at_top,rgba(34,211,238,0.08)_0%,transparent_70%)] pointer-events-none" />
@@ -60,7 +60,7 @@ export function LPFooter() {
         <div className="max-w-3xl text-center mb-8 rounded-2xl border border-white/[0.06] bg-white/[0.02] px-6 py-5">
           <p className="text-zinc-500 text-xs leading-[1.8]">
             <strong className="text-zinc-300 font-semibold">Atendimento especializado em todo o Brasil e LATAM:</strong>{" "}
-            Projetos, venda e instalação de sonorização, acústica e salas de videoconferência para empresas, universidades e instituições de ensino, auditórios e igrejas.
+            Projetos, venda e instalação de sonorização, acústica e salas de videoconferência para empresas, universidades e instituições de ensino, auditórios e igrejas.{" "}
             <br className="hidden sm:block" />
             Nosso modelo de Inteligência Audiovisual permite que você contrate o{" "}
             <strong className="text-zinc-300 font-semibold">Projeto e Consultoria</strong> independente de onde estiver (Brasil e LATAM). Após a entrega técnica, a{" "}

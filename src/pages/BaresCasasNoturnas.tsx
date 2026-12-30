@@ -337,7 +337,7 @@ export function BaresCasasNoturnas() {
                 </FadeIn>
                 
                 <Reveal>
-                  <h1 className="text-[3.5rem] md:text-7xl lg:text-[5.5rem] font-black tracking-tighter uppercase leading-[0.85] mb-8">
+                  <h1 className="text-[2.2rem] sm:text-5xl md:text-7xl lg:text-[5.5rem] font-black tracking-tighter uppercase leading-[0.95] md:leading-[0.85] mb-8">
                       <span className="text-white drop-shadow-[0_0_30px_rgba(255,255,255,0.2)]">Sonorização Profissional</span><br/>
                       <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-400 to-purple-400" style={{ filter: 'drop-shadow(0 0 40px rgba(59,130,246,0.5))' }}>para Bares e Clubes.</span>
                     </h1>
@@ -412,7 +412,7 @@ export function BaresCasasNoturnas() {
           
           <div className="max-w-7xl mx-auto">
             <Reveal>
-              <h2 className="text-5xl md:text-7xl lg:text-[6rem] font-black tracking-tighter uppercase mb-20 md:mb-28 leading-[0.85] text-zinc-100">
+              <h2 className="text-4xl sm:text-5xl md:text-7xl lg:text-[6rem] font-black tracking-tighter uppercase mb-16 md:mb-28 leading-[0.92] md:leading-[0.85] text-zinc-100">
                 O Prejuízo da <br/>
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-red-800">Gambiarra.</span>
               </h2>
@@ -456,7 +456,7 @@ export function BaresCasasNoturnas() {
             </Reveal>
             <FadeIn delay={0.2}>
               <p className="text-xl md:text-2xl text-zinc-400 mt-8 max-w-3xl mx-auto font-light leading-relaxed">
-                Nós blindamos o seu bar contra falhas humanas. Atendemos casas noturnas e igrejas em todo o <strong>Brasil e América Latina</strong>.
+                Nós blindamos o seu bar contra falhas humanas. Atendemos bares, casas noturnas e clubes em todo o <strong>Brasil e América Latina</strong>.
               </p>
             </FadeIn>
           </div>

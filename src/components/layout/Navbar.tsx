@@ -153,8 +153,9 @@ export function Navbar() {
         {/* Mobile Nav Toggle */}
         <div className="flex items-center gap-4 lg:hidden">
           <button
-            aria-label="Abrir menu"
-            className="text-zinc-600 dark:text-zinc-300 hover:text-black dark:hover:text-white"
+            aria-label={isMobileMenuOpen ? "Fechar menu" : "Abrir menu"}
+            aria-expanded={isMobileMenuOpen}
+            className="p-2.5 -mr-2.5 min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl text-zinc-600 dark:text-zinc-300 hover:text-black dark:hover:text-white active:bg-white/10 transition-colors"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -164,7 +165,7 @@ export function Navbar() {
 
       {/* Mobile Menu Overlay */}
       {isMobileMenuOpen && (
-        <div className="lg:hidden fixed inset-0 h-[100dvh] bg-white/95 dark:bg-[#05060A]/95 backdrop-blur-3xl z-[-1] pt-[100px] px-6 pb-6 overflow-y-auto flex flex-col gap-2">
+        <div className="lg:hidden fixed inset-0 h-[100dvh] bg-white/95 dark:bg-[#05060A]/95 backdrop-blur-3xl z-[-1] pt-[100px] px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] overflow-y-auto flex flex-col gap-2">
           {navLinks.map((link) => (
             <Link
               key={link.name}
@@ -179,6 +180,7 @@ export function Navbar() {
           <div className="flex flex-col border-b border-black/5 dark:border-white/5">
             <button 
               onClick={() => setMobileSolucoesOpen(!mobileSolucoesOpen)}
+              aria-expanded={mobileSolucoesOpen}
               className="flex items-center justify-between text-lg font-medium text-zinc-600 dark:text-zinc-300 hover:text-black dark:hover:text-white transition-colors px-2 py-3 w-full text-left"
             >
               Soluções

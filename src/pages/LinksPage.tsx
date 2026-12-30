@@ -2,7 +2,7 @@ import { useState, useEffect, lazy, Suspense } from "react"
 import { Link } from "react-router-dom"
 import { Helmet } from "react-helmet-async"
 import { SEO } from "@/components/SEO"
-import { MessageCircle, Building2, Globe, Video, Vote, Mic, Cpu, Music, ArrowUpRight } from "lucide-react"
+import { MessageCircle, Building2, Globe, Video, Vote, Mic, Cpu, Music, ArrowUpRight, GraduationCap, Radio } from "lucide-react"
 import { trackWhatsAppClick } from "@/lib/metaPixel"
 import { logLead, getUserGeo } from "@/lib/analytics"
 
@@ -47,7 +47,7 @@ const BENTO_ENVIRONMENTS = [
   },
   {
     num: "04",
-    tag: "ACÚSTICA SACRA",
+    tag: "TEMPLOS",
     title: "Igrejas e Templos",
     subtitle: "Nitidez da Voz e Música",
     to: "/igrejas-e-templos",
@@ -150,7 +150,7 @@ export function LinksPage() {
         noindex
       />
       
-      <main className="relative min-h-[100dvh] w-full bg-[#05060A] text-zinc-100 flex flex-col items-center pt-5 pb-28 px-3.5 sm:px-6 overflow-x-hidden overflow-y-auto font-sans selection:bg-cyan-500/30 selection:text-white">
+      <main className="relative min-h-[100dvh] w-full bg-[#05060A] text-zinc-100 flex flex-col items-center pt-5 pb-32 px-3.5 sm:px-6 overflow-x-hidden overflow-y-auto font-sans selection:bg-cyan-500/30 selection:text-white">
         
         {/* Interactive 3D Acoustic Wavefield + Gyroscopic Sculptures */}
         <Suspense fallback={null}>
@@ -290,7 +290,7 @@ export function LinksPage() {
                 Soluções por Ambiente
               </span>
               <span className="text-[10px] font-mono text-zinc-400">
-                [01 — 06]
+                [01 — 08]
               </span>
             </div>
 
@@ -319,7 +319,7 @@ export function LinksPage() {
 
                     {/* Top Row: Editorial Number + Icon Badge */}
                     <div className="relative z-10 flex items-center justify-between w-full">
-                      <span className={`px-2 py-0.5 rounded-md border text-[9px] font-extrabold tracking-wider uppercase ${item.badgeColor}`}>
+                      <span className={`px-2 py-0.5 rounded-md border text-[9px] font-extrabold tracking-wider uppercase whitespace-nowrap ${item.badgeColor}`}>
                         {item.num} • {item.tag}
                       </span>
                       <div className="w-7 h-7 rounded-full bg-black/60 border border-white/20 flex items-center justify-center text-white group-hover:bg-white group-hover:text-black transition-colors">
@@ -340,7 +340,50 @@ export function LinksPage() {
                 );
               })}
 
-              {/* 05. WIDE BENTO CARD: Q-SYS AUTOMATION */}
+              {/* 05. EDUCAÇÃO + 06. PODCASTS */}
+              <Link
+                to="/educacao"
+                onClick={() => trackNavClick('click_links_educacao')}
+                className="group relative h-28 rounded-3xl overflow-hidden border border-cyan-500/30 hover:border-cyan-400/60 flex flex-col justify-between p-3.5 transition-all duration-200 active:scale-[0.98] bg-gradient-to-br from-cyan-950/45 via-zinc-900 to-zinc-950"
+              >
+                <div className="flex items-center justify-between w-full">
+                  <span className="px-2 py-0.5 rounded-md border border-cyan-500/40 bg-cyan-950/80 text-[9px] font-extrabold tracking-wider uppercase whitespace-nowrap text-cyan-300">
+                    05 • ENSINO HÍBRIDO
+                  </span>
+                  <GraduationCap className="w-4 h-4 text-cyan-400 shrink-0" />
+                </div>
+                <div>
+                  <h3 className="text-white font-extrabold text-xs sm:text-sm leading-tight">
+                    Educação &amp; Universidades
+                  </h3>
+                  <p className="text-zinc-300 text-[11px] mt-0.5 truncate">
+                    Salas HyFlex e Campus
+                  </p>
+                </div>
+              </Link>
+
+              <Link
+                to="/podcasts"
+                onClick={() => trackNavClick('click_links_podcasts')}
+                className="group relative h-28 rounded-3xl overflow-hidden border border-amber-500/30 hover:border-amber-400/60 flex flex-col justify-between p-3.5 transition-all duration-200 active:scale-[0.98] bg-gradient-to-br from-amber-950/45 via-zinc-900 to-zinc-950"
+              >
+                <div className="flex items-center justify-between w-full">
+                  <span className="px-2 py-0.5 rounded-md border border-amber-500/40 bg-amber-950/80 text-[9px] font-extrabold tracking-wider uppercase whitespace-nowrap text-amber-300">
+                    06 • AUTÔNOMO
+                  </span>
+                  <Radio className="w-4 h-4 text-amber-400 shrink-0" />
+                </div>
+                <div>
+                  <h3 className="text-white font-extrabold text-xs sm:text-sm leading-tight">
+                    Estúdios de Podcast
+                  </h3>
+                  <p className="text-zinc-300 text-[11px] mt-0.5 truncate">
+                    1 Toque e Cortes 9:16
+                  </p>
+                </div>
+              </Link>
+
+              {/* 07. WIDE BENTO CARD: Q-SYS AUTOMATION */}
               <Link
                 to="/qsys"
                 onClick={() => trackNavClick('click_links_qsys')}
@@ -355,8 +398,8 @@ export function LinksPage() {
                 <div className="absolute inset-0 bg-gradient-to-r from-black via-black/85 to-black/50" />
 
                 <div className="relative z-10 flex items-center justify-between w-full">
-                  <span className="px-2 py-0.5 rounded-md border border-cyan-500/40 bg-cyan-950/90 text-[9px] font-extrabold tracking-wider uppercase text-cyan-300">
-                    05 • CONTROLE EM UM TOQUE
+                  <span className="px-2 py-0.5 rounded-md border border-cyan-500/40 bg-cyan-950/90 text-[9px] font-extrabold tracking-wider uppercase whitespace-nowrap text-cyan-300">
+                    07 • CONTROLE EM UM TOQUE
                   </span>
                   <img 
                     src="/qsys-logo.png" 
@@ -380,15 +423,15 @@ export function LinksPage() {
                 </div>
               </Link>
 
-              {/* 06. Bares & Casas Noturnas + Site Institucional */}
+              {/* 08. Bares & Casas Noturnas + Site Institucional */}
               <Link
                 to="/bares-e-casas-noturnas"
                 onClick={() => trackNavClick('click_links_bares')}
                 className="group relative h-28 rounded-3xl overflow-hidden border border-white/15 hover:border-purple-400/60 flex flex-col justify-between p-3.5 transition-all duration-200 active:scale-[0.98] bg-gradient-to-br from-purple-950/40 via-zinc-900 to-zinc-950"
               >
                 <div className="flex items-center justify-between w-full">
-                  <span className="px-2 py-0.5 rounded-md border border-purple-500/40 bg-purple-950/80 text-[9px] font-extrabold tracking-wider uppercase text-purple-300">
-                    06 • NIGHTLIFE
+                  <span className="px-2 py-0.5 rounded-md border border-purple-500/40 bg-purple-950/80 text-[9px] font-extrabold tracking-wider uppercase whitespace-nowrap text-purple-300">
+                    08 • NIGHTLIFE
                   </span>
                   <Music className="w-4 h-4 text-purple-400" />
                 </div>
@@ -409,7 +452,7 @@ export function LinksPage() {
                 className="group relative h-28 rounded-3xl overflow-hidden border border-white/15 hover:border-blue-400/60 flex flex-col justify-between p-3.5 transition-all duration-200 active:scale-[0.98] bg-gradient-to-br from-blue-950/40 via-zinc-900 to-zinc-950"
               >
                 <div className="flex items-center justify-between w-full">
-                  <span className="px-2 py-0.5 rounded-md border border-blue-500/40 bg-blue-950/80 text-[9px] font-extrabold tracking-wider uppercase text-blue-300">
+                  <span className="px-2 py-0.5 rounded-md border border-blue-500/40 bg-blue-950/80 text-[9px] font-extrabold tracking-wider uppercase whitespace-nowrap text-blue-300">
                     WEB OFICIAL
                   </span>
                   <Globe className="w-4 h-4 text-blue-400" />
@@ -445,7 +488,7 @@ export function LinksPage() {
         </div>
 
         {/* 6. THUMB-ZONE FLOATING DOCK (ALWAYS UNDER THE USER'S THUMB) */}
-        <div className="fixed bottom-3.5 left-0 right-0 z-50 px-3.5 pointer-events-none">
+        <div className="fixed bottom-[max(0.875rem,env(safe-area-inset-bottom))] left-0 right-0 z-50 px-3.5 pointer-events-none">
           <div className="max-w-[440px] mx-auto pointer-events-auto">
             <a
               href={whatsappUrl}
@@ -477,7 +520,7 @@ export function LinksPage() {
                   <p className={`text-[11px] leading-tight truncate mt-0.5 ${
                     isOnline ? 'text-emerald-300/90' : 'text-amber-200/80'
                   }`}>
-                    {isOnline ? 'Falar com especialista no WhatsApp' : 'Respondemos no próximo horário útil'}
+                    {isOnline ? 'Atendimento no WhatsApp' : 'Respondemos no próximo dia útil'}
                   </p>
                 </div>
               </div>

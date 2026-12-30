@@ -332,14 +332,14 @@ function ProjectCard({ project, index }: { project: Project, index: number }) {
             <button 
               onClick={prevImage}
               aria-label="Imagem anterior"
-              className="p-1.5 rounded-full bg-black/70 hover:bg-primary text-white transition-colors"
+              className="p-2.5 md:p-1.5 rounded-full bg-black/70 hover:bg-primary text-white transition-colors"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
             <button 
               onClick={nextImage}
               aria-label="Próxima imagem"
-              className="p-1.5 rounded-full bg-black/70 hover:bg-primary text-white transition-colors"
+              className="p-2.5 md:p-1.5 rounded-full bg-black/70 hover:bg-primary text-white transition-colors"
             >
               <ChevronRight className="w-4 h-4" />
             </button>

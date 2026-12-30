@@ -15,6 +15,7 @@ export function StickyCtaBar({
   phoneNumber = "5546920013151" // Same as WhatsAppButton
 }: StickyCtaBarProps) {
   const [isVisible, setIsVisible] = useState(false)
+  const [isFormActive, setIsFormActive] = useState(false)
   const [isOnline, setIsOnline] = useState(true)
 
   // Verifica horário comercial (08:00 as 18:00 BRT)
@@ -49,19 +50,53 @@ export function StickyCtaBar({
   }, [isVisible]);
 
   useEffect(() => {
-    const handleScroll = () => {
-      // Don't show if they are near the bottom of the page (to not overlap footer)
+    if (isFormActive) document.body.classList.add("form-in-view");
+    else document.body.classList.remove("form-in-view");
+    return () => document.body.classList.remove("form-in-view");
+  }, [isFormActive]);
+
+  useEffect(() => {
+    const checkFormAndScroll = () => {
+      const active = document.activeElement
+      const isTyping =
+        active instanceof HTMLElement &&
+        (active.tagName === "INPUT" ||
+          active.tagName === "TEXTAREA" ||
+          active.tagName === "SELECT")
+
+      let formIntersecting = false
+      const targets = document.querySelectorAll("form, #contato")
+      for (const el of targets) {
+        const rect = el.getBoundingClientRect()
+        if (rect.width === 0 && rect.height === 0) continue
+        if (rect.top < window.innerHeight - 60 && rect.bottom > 100) {
+          formIntersecting = true
+          break
+        }
+      }
+
+      const formActive = isTyping || formIntersecting
+      setIsFormActive(formActive)
+
+      // Don't show if they are near the bottom of the page (to not overlap footer) or filling/viewing a form
       const isNearBottom = window.innerHeight + window.scrollY >= document.body.offsetHeight - 500
-      
-      if (window.scrollY > 300 && !isNearBottom) {
+
+      if (!formActive && window.scrollY > 300 && !isNearBottom) {
         setIsVisible(true)
       } else {
         setIsVisible(false)
       }
     }
 
-    window.addEventListener("scroll", handleScroll)
-    return () => window.removeEventListener("scroll", handleScroll)
+    checkFormAndScroll()
+    window.addEventListener("scroll", checkFormAndScroll, { passive: true })
+    document.addEventListener("focusin", checkFormAndScroll)
+    document.addEventListener("focusout", checkFormAndScroll)
+    return () => {
+      window.removeEventListener("scroll", checkFormAndScroll)
+      document.removeEventListener("focusin", checkFormAndScroll)
+      document.removeEventListener("focusout", checkFormAndScroll)
+    }
   }, [])
 
   const handleWhatsApp = () => {
@@ -99,7 +134,7 @@ export function StickyCtaBar({
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 100, opacity: 0 }}
             transition={{ type: "spring", stiffness: 260, damping: 20 }}
-            className="fixed bottom-0 left-0 right-0 z-40 md:bottom-6 md:left-1/2 md:-translate-x-1/2 md:right-auto md:w-auto px-4 pb-6 md:pb-0 pointer-events-none"
+            className="fixed bottom-0 left-0 right-0 z-40 md:bottom-6 md:left-1/2 md:-translate-x-1/2 md:right-auto md:w-auto px-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] md:pb-0 pointer-events-none"
           >
             {/* Liquid Glass Container */}
           <div 

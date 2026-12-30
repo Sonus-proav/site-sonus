@@ -22,7 +22,7 @@ export const NightclubWarranty = memo(function NightclubWarranty() {
       <div className="max-w-7xl mx-auto w-full relative z-10 flex flex-col lg:flex-row items-center gap-8 md:gap-12 bg-black/60 backdrop-blur-xl border border-white/5 rounded-3xl p-8 md:p-12 shadow-[0_0_50px_rgba(0,0,0,0.8)]">
          
          {/* True WebGL 3D Badge */}
-         <div className="flex-shrink-0 relative w-64 h-64 md:w-80 md:h-80 -ml-4">
+         <div className="flex-shrink-0 relative w-64 h-64 md:w-80 md:h-80 lg:-ml-4">
             <Lazy3D Component={True3DShield} poster={<ShieldPoster />} />
          </div>
 

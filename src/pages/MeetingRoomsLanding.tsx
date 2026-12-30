@@ -416,7 +416,7 @@ export function MeetingRoomsLanding() {
         </div>
       </section>
 
-      <div className="border-t border-white/5 bg-black/50 py-6">
+      <div className="relative z-10 border-t border-white/5 bg-black/50 py-6">
         <div className="max-w-7xl mx-auto px-4 flex flex-wrap justify-center gap-8 md:gap-16 opacity-50">
           <img src="/zoom-logo.png" alt="Zoom" className="h-6 object-contain brightness-0 invert" />
           <span className="font-bold tracking-tight text-xl">Microsoft Teams</span>
@@ -576,7 +576,7 @@ export function MeetingRoomsLanding() {
         </div>
       </section>
 
-      <section className="py-20 px-4 bg-[#050505] border-t border-white/5">
+      <section className="relative z-10 py-20 px-4 bg-[#050505] border-t border-white/5">
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
@@ -604,7 +604,9 @@ export function MeetingRoomsLanding() {
         </div>
       </section>
 
-      <WarrantyBanner variant="qsys" title="3 Anos de Garantia Premium" description="Confiamos plenamente na robustez das nossas instalações corporativas. 3 anos de garantia integral sobre infraestrutura." />
+      <Suspense fallback={<div className="relative z-10 min-h-[260px] bg-[#020617]" />}>
+        <WarrantyBanner variant="qsys" title="3 Anos de Garantia Premium" description="Confiamos plenamente na robustez das nossas instalações corporativas. 3 anos de garantia integral sobre infraestrutura." />
+      </Suspense>
 
       {/* ══════════════════════════════════════════════ */}
       {/* CONTACT FORM                                  */}

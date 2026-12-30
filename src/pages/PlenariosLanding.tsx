@@ -730,7 +730,7 @@ return (
                 <div className="mt-8 bg-black/50 border border-white/5 rounded-xl px-5 py-4 font-mono text-sm flex items-center gap-3 overflow-hidden">
                   <Lock className="w-4 h-4 text-green-500 shrink-0" />
                   <span className="text-green-400/80 truncate">HASH: a3f8c9d2e1b7...4f6a</span>
-                  <span className="text-zinc-600">(SHA-256)</span>
+                  <span className="text-zinc-600 whitespace-nowrap shrink-0">(SHA-256)</span>
                   <CheckCircle2 className="w-4 h-4 text-green-500 shrink-0 ml-auto" />
                 </div>
               </div>

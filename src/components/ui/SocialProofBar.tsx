@@ -21,13 +21,13 @@ const defaultStats: Stat[] = [
 function AnimatedCounter({ value, suffix = "", prefix = "" }: { value: number, suffix?: string, prefix?: string }) {
   const [count, setCount] = useState(0)
   const ref = useRef(null)
-  const isInView = useInView(ref, { once: true, margin: "-10% 0px" })
+  const isInView = useInView(ref, { once: true, margin: "0px" })
 
   useEffect(() => {
     if (isInView) {
       let start = 0
       const end = value
-      const duration = 2500
+      const duration = 1200
       let startTime: number | null = null
 
       const step = (timestamp: number) => {
@@ -77,7 +77,7 @@ function OrbitingRings() {
 
 export function SocialProofBar({ stats = defaultStats }: SocialProofBarProps) {
   const ref = useRef(null)
-  const isInView = useInView(ref, { once: true, margin: "-10% 0px" })
+  const isInView = useInView(ref, { once: true, margin: "0px" })
 
   return (
     <section ref={ref} className="w-full relative z-20 border-y border-white/5 bg-[#020202] py-24 overflow-hidden shadow-[0_0_50px_rgba(0,0,0,0.5)]">
@@ -97,7 +97,7 @@ export function SocialProofBar({ stats = defaultStats }: SocialProofBarProps) {
       {/* Top Status Dropdown */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 flex items-center gap-3 px-6 py-2 bg-black/80 border-x border-b border-white/10 rounded-b-2xl backdrop-blur-sm md:backdrop-blur-md">
         <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_10px_#10b981]" />
-        <span className="text-[10px] font-mono text-zinc-400 tracking-[0.3em] uppercase">Global Telemetry Hub</span>
+        <span className="text-[10px] font-mono text-zinc-400 tracking-[0.22em] sm:tracking-[0.3em] uppercase whitespace-nowrap">Global Telemetry Hub</span>
       </div>
 
       <div className="container mx-auto px-4 max-w-[1400px] relative z-10 mt-8">

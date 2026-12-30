@@ -497,11 +497,11 @@ export function IgrejasTemplos() {
           >
             {displayPortfolio.map((item, index) => (
               <div key={item.id || index} className="shrink-0 w-[90vw] md:w-[60vw] lg:w-[600px] snap-center md:snap-start">
-                <Link to={item.id ? `/projetos/${item.id}` : "/projetos"} className="block group relative rounded-[2rem] overflow-hidden aspect-video md:aspect-[16/10] bg-zinc-900 border border-white/5 hover:border-amber-500/40 transition-colors isolation-isolate [transform:translateZ(0)]">
+                <Link to={item.id ? `/projetos/${item.id}` : "/projetos"} className="block group relative rounded-[2rem] overflow-hidden aspect-[4/3] md:aspect-[16/10] bg-zinc-900 border border-white/5 hover:border-amber-500/40 transition-colors isolation-isolate [transform:translateZ(0)]">
                   <img 
                     src={item.image} 
                     alt={item.title} 
-                    loading="lazy"
+                    loading={index < 3 ? "eager" : "lazy"}
                     decoding="async"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 [transform:translateZ(0)]"
                     onError={(e) => {
@@ -509,12 +509,12 @@ export function IgrejasTemplos() {
                     }}
                   />
                   {/* Gradient overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/75 to-black/25 md:from-black md:via-black/35 md:to-transparent" />
                   
                   {/* Content */}
-                  <div className="absolute bottom-0 left-0 right-0 p-8">
-                    <h3 className="text-2xl md:text-3xl font-bold mb-3">{item.title}</h3>
-                    <p className="text-zinc-400 text-sm leading-relaxed line-clamp-3">{item.description}</p>
+                  <div className="absolute bottom-0 left-0 right-0 p-5 md:p-8">
+                    <h3 className="text-xl md:text-3xl font-bold mb-1.5 md:mb-3 text-white">{item.title}</h3>
+                    <p className="text-zinc-200 md:text-zinc-300 text-xs md:text-sm leading-relaxed line-clamp-2 md:line-clamp-3">{item.description}</p>
                     <span className="inline-flex items-center gap-1.5 mt-3 text-xs font-semibold text-amber-400 group-hover:underline">Ver estudo de caso <ArrowRight className="w-3.5 h-3.5" /></span>                  </div>
                 </Link>
               </div>

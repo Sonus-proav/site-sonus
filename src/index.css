@@ -423,7 +423,8 @@
 .global-whatsapp-btn {
   transition: opacity 0.25s ease, transform 0.25s ease;
 }
-body.has-sticky-cta .global-whatsapp-btn {
+body.has-sticky-cta .global-whatsapp-btn,
+body.form-in-view .global-whatsapp-btn {
   opacity: 0 !important;
   pointer-events: none !important;
   transform: translateY(12px);

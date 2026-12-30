@@ -1,4 +1,4 @@
-import { Suspense, useMemo, useRef, type ReactNode } from "react"
+import { useEffect, useMemo, useRef, type ReactNode } from "react"
 import { Canvas, useFrame } from "@react-three/fiber"
 import {
   ContactShadows,
@@ -8,7 +8,6 @@ import {
   Lightformer,
   PresentationControls,
   RoundedBox,
-  Text,
 } from "@react-three/drei"
 import * as THREE from "three"
 import { useInView } from "./useInView"
@@ -171,6 +170,30 @@ function Cabinet() {
     })
   }, [])
 
+  const logoTexture = useMemo(() => {
+    const canvas = document.createElement("canvas")
+    canvas.width = 512
+    canvas.height = 128
+    const ctx = canvas.getContext("2d")
+    if (ctx) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height)
+      ctx.fillStyle = "#d7deea"
+      ctx.font = 'bold 64px "Outfit", system-ui, sans-serif'
+      ctx.textAlign = "center"
+      ctx.textBaseline = "middle"
+      ctx.fillText("S O N U S", canvas.width / 2, canvas.height / 2)
+    }
+    const tex = new THREE.CanvasTexture(canvas)
+    tex.colorSpace = THREE.SRGBColorSpace
+    return tex
+  }, [])
+
+  useEffect(() => {
+    return () => {
+      logoTexture.dispose()
+    }
+  }, [logoTexture])
+
   const corners: [number, number, number][] = []
   for (const x of [-1.6, 1.6]) for (const y of [-2.5, 2.5]) for (const z of [-1.2, 1.2]) corners.push([x, y, z])
 
@@ -211,18 +234,10 @@ function Cabinet() {
       <Woofer />
 
       {/* Logo */}
-      <Suspense fallback={null}>
-        <Text
-          position={[0, -2.03, FRONT]}
-          fontSize={0.2}
-          letterSpacing={0.35}
-          color="#d7deea"
-          anchorX="center"
-          anchorY="middle"
-        >
-          SONUS
-        </Text>
-      </Suspense>
+      <mesh position={[0, -2.03, FRONT + 0.005]}>
+        <planeGeometry args={[1.65, 0.42]} />
+        <meshBasicMaterial map={logoTexture} transparent depthWrite={false} />
+      </mesh>
 
       {/* LED de limiter (verde = operando) */}
       <mesh position={[1.15, -2.03, FRONT]}>

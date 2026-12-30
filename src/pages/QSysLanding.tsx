@@ -177,14 +177,14 @@ export function QSysLanding() {
       {/* ══════════════════════════════════════════════ */}
       {/* HERO — Animated Counters + Oversized Typography */}
       {/* ══════════════════════════════════════════════ */}
-      <section ref={heroRef} className="relative pt-32 pb-32 md:pt-40 md:pb-32 px-4 md:px-6 min-h-[100dvh] flex flex-col items-center justify-center overflow-x-hidden">
+      <section ref={heroRef} className="relative pt-24 pb-16 md:pt-40 md:pb-32 px-4 md:px-6 min-h-[100dvh] flex flex-col items-center justify-center overflow-x-hidden">
         {/* Tech Background Network Grid */}
         <div className="absolute inset-0 z-0">
           <div className="absolute inset-0 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80vw] h-[80vw] max-w-[800px] max-h-[800px] bg-[radial-gradient(circle_at_center,rgba(59,130,246,0.08)_0%,transparent_70%)] pointer-events-none" />
         </div>
 
-        <motion.div style={{ opacity: heroOpacity, y: heroY }} className="relative z-10 w-full max-w-6xl mx-auto flex flex-col items-center text-center space-y-12">
+        <motion.div style={{ opacity: heroOpacity, y: heroY }} className="relative z-10 w-full max-w-6xl mx-auto flex flex-col items-center text-center space-y-6 md:space-y-12">
           
           <FadeIn>
             <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blue-500/10 border border-blue-500/20 backdrop-blur-md">
@@ -203,28 +203,28 @@ export function QSysLanding() {
             </h1>
           </Reveal>
 
-          <FadeIn delay={0.2} className="w-full max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-12 pt-8 pb-4">
+          <FadeIn delay={0.2} className="w-full max-w-4xl mx-auto grid grid-cols-3 gap-2 md:gap-12 pt-2 pb-2 md:pt-8 md:pb-4">
             <div className="flex flex-col items-center">
-              <span className="text-4xl md:text-5xl font-black text-white"><AnimatedCounter to={100} suffix="%" /></span>
-              <span className="text-blue-400 font-mono text-sm uppercase mt-2">Integrado em Rede</span>
+              <span className="text-xl sm:text-3xl md:text-5xl font-black text-white"><AnimatedCounter to={100} suffix="%" /></span>
+              <span className="text-blue-400 font-mono text-[10px] sm:text-xs md:text-sm uppercase mt-1 md:mt-2 leading-tight">Integrado em Rede</span>
             </div>
-            <div className="flex flex-col items-center border-y md:border-y-0 md:border-x border-white/10 py-6 md:py-0">
-              <span className="text-4xl md:text-5xl font-black text-white"><AnimatedCounter to={99.9} decimals={1} suffix="%" /></span>
-              <span className="text-cyan-400 font-mono text-sm uppercase mt-2">Uptime Corporativo</span>
+            <div className="flex flex-col items-center border-x border-white/10 px-1.5 md:px-0 py-0">
+              <span className="text-xl sm:text-3xl md:text-5xl font-black text-white"><AnimatedCounter to={99.9} decimals={1} suffix="%" /></span>
+              <span className="text-cyan-400 font-mono text-[10px] sm:text-xs md:text-sm uppercase mt-1 md:mt-2 leading-tight">Uptime Corporativo</span>
             </div>
             <div className="flex flex-col items-center">
-              <span className="text-4xl md:text-5xl font-black text-white"><AnimatedCounter to={0} suffix=" Latência" /></span>
-              <span className="text-emerald-400 font-mono text-sm uppercase mt-2">Áudio, Vídeo e Controle</span>
+              <span className="text-lg sm:text-3xl md:text-5xl font-black text-white whitespace-nowrap"><AnimatedCounter to={0} suffix=" Latência" /></span>
+              <span className="text-emerald-400 font-mono text-[10px] sm:text-xs md:text-sm uppercase mt-1 md:mt-2 leading-tight">Áudio, Vídeo e Controle</span>
             </div>
           </FadeIn>
 
           <FadeIn delay={0.4}>
-            <p className="text-xl md:text-2xl text-zinc-400 max-w-3xl mx-auto font-light leading-relaxed">
+            <p className="text-base sm:text-lg md:text-2xl text-zinc-400 max-w-3xl mx-auto font-light leading-relaxed">
               Processamento centralizado de Áudio, Vídeo e Controle (AV&C) baseado em software. Substitua múltiplos equipamentos analógicos por uma infraestrutura IP única e escalável.
             </p>
           </FadeIn>
 
-          <FadeIn delay={0.5} className="flex flex-col sm:flex-row gap-4 pt-4 w-full sm:w-auto max-w-[400px] sm:max-w-none mx-auto pb-12 md:pb-0">
+          <FadeIn delay={0.5} className="flex flex-col sm:flex-row gap-4 pt-4 w-full sm:w-auto max-w-[400px] sm:max-w-none mx-auto pb-4 md:pb-0">
             <div className="w-full sm:w-auto">
               <Magnetic>
                 <Button onClick={() => {
@@ -232,14 +232,14 @@ export function QSysLanding() {
                   (window as any).dataLayer.push({ event: 'intent_to_convert_qsys', source: 'hero' });
                   trackPageIntent('Intent_Qsys')
                   document.getElementById('contato')?.scrollIntoView({ behavior: 'smooth' });
-                }} size="lg" className="w-full sm:w-auto h-16 px-10 rounded-full bg-blue-600 hover:bg-blue-500 text-white text-lg font-bold shadow-[0_0_40px_rgba(37,99,235,0.4)] transition-all hover:scale-105">
+                }} size="lg" className="w-full sm:w-auto h-14 md:h-16 px-10 rounded-full bg-blue-600 hover:bg-blue-500 text-white text-lg font-bold shadow-[0_0_40px_rgba(37,99,235,0.4)] transition-all hover:scale-105">
                   Dimensionar Meu Projeto
                   <ChevronRight className="ml-2 w-5 h-5" />
                 </Button>
               </Magnetic>
             </div>
             <div className="w-full sm:w-auto">
-              <Button onClick={handleWhatsApp} variant="outline" size="lg" className="w-full sm:w-auto h-16 px-10 rounded-full bg-white/5 border-white/10 hover:bg-white/10 text-white text-lg font-bold transition-all">
+              <Button onClick={handleWhatsApp} variant="outline" size="lg" className="w-full sm:w-auto h-14 md:h-16 px-10 rounded-full bg-white/5 border-white/10 hover:bg-white/10 text-white text-lg font-bold transition-all">
                 Falar no WhatsApp
               </Button>
             </div>
