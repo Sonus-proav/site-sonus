@@ -124,27 +124,27 @@ const podcastFaqs = [
   {
     question: "Como um executivo ou convidado consegue gravar sozinho sem operador na sala?",
     answer:
-      "Toda a complexidade técnica fica pré-programada no processador Q-SYS. Ao entrar na sala, basta tocar em um único botão no painel de mesa para acender a iluminação cênica, ativar os microfones broadcast com cancelamento de ruído, iniciar as câmeras PTZ 4K com corte automático por voz e disparar a gravação redundante.",
+      "Toda a parte técnica já fica pronta e configurada na plataforma Q-SYS. Ao entrar na sala, basta tocar em um único botão no painel da mesa para acender as luzes, liberar os microfones com som limpo, ativar as câmeras automáticas e começar a gravar com segurança.",
   },
   {
     question: "O corte automático de câmeras erra se alguém tossir ou bater um copo na mesa?",
     answer:
-      "Não. Ajustamos filtros inteligentes de tempo e frequência vocal no processamento Q-SYS: ruídos curtos e acidentais são ignorados, enquanto a câmera só troca o enquadramento quando detecta fala real e contínua. Se duas ou mais pessoas debaterem ao mesmo tempo, o sistema muda automaticamente para o plano aberto da mesa.",
+      "Não. O sistema é calibrado pela Sonus para diferenciar uma conversa real de barulhos rápidos e acidentais, evitando trocas de câmera desnecessárias. E quando duas ou mais pessoas falam ao mesmo tempo, a imagem abre automaticamente para mostrar toda a mesa de forma natural.",
   },
   {
     question: "Como os cortes verticais 9:16, legendas e episódios completos são gerados automaticamente?",
     answer:
-      "A camada inteligente integrada à arquitetura do estúdio Sonus recebe o material logo após o término da gravação, realiza a transcrição automática, remove silêncios longos por análise de texto, identifica os trechos de maior impacto, aplica reenquadramento facial e insere legendas dinâmicas com fontes, cores e vinhetas da sua empresa — entregando pastas prontas em 9:16, 1:1 e 16:9.",
+      "Assim que a gravação termina, nosso fluxo inteligente limpa as pausas longas, separa os melhores momentos, ajusta o vídeo para cada rede e coloca legendas, cores e vinhetas da sua marca — entregando o episódio completo e os cortes prontos para publicar em 9:16, 1:1 e 16:9.",
   },
   {
     question: "De que tamanho de sala eu preciso na minha empresa para montar um estúdio assim?",
     answer:
-      "Projetamos desde salas executivas compactas a partir de 10 a 14 m² até estúdios principais maiores para mesas de 4 a 6 pessoas. Fazemos todo o estudo acústico para transformar até salas de vidro ou escritórios corporativos comuns em ambientes com som de estúdio profissional, zero eco e isolamento contra ruídos externos.",
+      "Trabalhamos tanto com salas compactas quanto com estúdios amplos para vários participantes. Nossa equipe avalia o espaço que você já tem — mesmo salas de vidro ou escritórios comuns — para transformar o ambiente em um estúdio confortável, silencioso e com som profissional.",
   },
   {
     question: "A Sonus entrega apenas o projeto ou executa a obra completa pronto para usar?",
     answer:
-      "Entregamos o pacote turn-key completo em todo o Brasil e LATAM: projeto acústico e luminotécnico, fornecimento de microfones, câmeras 4K, ecossistema Q-SYS, instalação limpa, configuração da identidade visual dos cortes, treinamento de equipe e 3 anos de garantia com suporte remoto via Q-SYS Reflect.",
+      "Entregamos o estúdio completo e pronto para gravar em todo o Brasil e na América Latina: projeto acústico e de iluminação, equipamentos integrados com Q-SYS, instalação limpa, personalização visual dos cortes, treinamento rápido da equipe e 3 anos de garantia com monitoramento remoto via Q-SYS Reflect.",
   },
 ]
 
@@ -755,7 +755,7 @@ export function PodcastsLanding() {
                   {
                     step: "01",
                     title: "Levantamento do Espaço e Perfil",
-                    desc: "Analisamos medidas da sala (a partir de 10 m²), acústica atual e número de assentos.",
+                    desc: "Avaliamos o espaço disponível, a acústica atual e quantas pessoas vão gravar na mesa.",
                   },
                   {
                     step: "02",

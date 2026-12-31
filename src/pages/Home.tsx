@@ -28,27 +28,27 @@ const HOME_FAQS = [
   {
     question: "Como funciona um projeto audiovisual da Sonus Pro Audio do diagnóstico à entrega?",
     answer:
-      "Todo projeto começa com diagnóstico técnico e simulação acústica 3D do ambiente antes da compra dos equipamentos. Em seguida, fazemos a especificação completa, pré-montagem e validação em laboratório próprio, instalação limpa sem expor cabeamento, treinamento da equipe local e entrega com 3 anos de garantia.",
+      "Todo projeto começa com uma avaliação técnica e simulação acústica em 3D do ambiente antes da compra de qualquer equipamento. Depois, elaboramos o projeto completo, testamos tudo antes da instalação, executamos a obra de forma limpa, treinamos a equipe local e entregamos com 3 anos de garantia.",
   },
   {
     question: "A Sonus atende apenas no Paraná ou executa projetos em todo o Brasil e América Latina?",
     answer:
-      "Nossa sede fica em Francisco Beltrão (PR), mas atendemos presencialmente e executamos projetos completos em todo o Brasil e América Latina (LATAM), incluindo fornecimento de equipamentos, integração Q-SYS, comissionamento e suporte técnico contínuo.",
+      "Nossa sede fica em Francisco Beltrão (PR), mas atendemos presencialmente e executamos projetos completos em todo o Brasil e América Latina (LATAM), incluindo equipamentos, integração Q-SYS, entrega técnica e suporte contínuo.",
   },
   {
     question: "A Sonus faz locação de equipamentos para eventos ou coworking de salas de reunião?",
     answer:
-      "Não. A Sonus Pro Audio atua exclusivamente com engenharia, venda e instalação de sistemas audiovisuais permanentes e integrados à rede corporativa, educacional, legislativa, religiosa ou de entretenimento — não alugamos espaços físicos nem locamos som para eventos pontuais.",
+      "Não. A Sonus Pro Audio atua exclusivamente com projetos, venda e instalação de sistemas audiovisuais permanentes para empresas, instituições de ensino, plenários, igrejas e espaços de entretenimento — não alugamos espaços físicos nem fazemos locação temporária para eventos.",
   },
   {
     question: "Por que a Sonus utiliza a plataforma Q-SYS em projetos corporativos, educacionais e estúdios?",
     answer:
-      "A arquitetura Q-SYS unifica processamento de áudio, roteamento de vídeo e automação em uma única plataforma sobre rede IP padrão. Isso permite operação em um único toque para professores, diretores e operadores, além de monitoramento remoto pela nuvem com Q-SYS Reflect por engenheiros com certificações oficiais Q-SYS Level 2 e VisionSuite.",
+      "A plataforma Q-SYS reúne som, vídeo e automação em um único sistema estável e fácil de gerenciar. Isso permite operação em um toque para professores, diretores e operadores, além de monitoramento remoto pela nuvem via Q-SYS Reflect com nossa equipe certificada.",
   },
   {
     question: "Qual é a garantia técnica e como funciona o suporte após a instalação?",
     answer:
-      "Entregamos 3 anos de garantia sobre toda a infraestrutura e instalação técnica executada pela Sonus, além de suporte remoto e monitoramento em nuvem via Q-SYS Reflect para diagnosticar e corrigir eventuais ocorrências na rede sem parar a operação.",
+      "Entregamos 3 anos de garantia sobre toda a infraestrutura e instalação técnica executada pela Sonus, além de suporte e monitoramento remoto via Q-SYS Reflect para identificar e resolver qualquer ocorrência sem parar a sua operação.",
   },
 ];
 

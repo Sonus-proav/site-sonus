@@ -399,7 +399,7 @@ export function AuditoriosTeatros() {
                     Alinhamento Acústico Digital
                   </h3>
                   <p className="text-zinc-400 text-base leading-relaxed">
-                    Posicionamento estratégico e equalização via processadores DSP para garantir que o nível de pressão sonora e a nitidez da voz sejam idênticos em todas as poltronas.
+                    Projeto sob medida e ajuste fino do sistema para garantir que o volume e a clareza da voz cheguem iguais em todas as poltronas, sem cansar o público.
                   </p>
                 </SpotlightCard>
               </FadeIn>
@@ -418,10 +418,10 @@ export function AuditoriosTeatros() {
                   </span>
                   
                   <h3 className="text-2xl font-bold text-white mb-4 tracking-tight group-hover:text-orange-100 transition-colors">
-                    Automação de Salas Divisíveis (Room Combining)
+                    Automação de Salas Divisíveis
                   </h3>
                   <p className="text-zinc-400 text-base leading-relaxed">
-                    Sensores de estado alteram automaticamente a configuração de áudio, vídeo e iluminação quando as paredes retráteis do auditório são abertas ou fechadas.
+                    Quando as paredes retráteis do auditório são abertas ou fechadas, o áudio, o vídeo e a iluminação se ajustam automaticamente para o novo formato do espaço.
                   </p>
                 </SpotlightCard>
               </FadeIn>
@@ -443,7 +443,7 @@ export function AuditoriosTeatros() {
                     Gestão Simplificada de Eventos
                   </h3>
                   <p className="text-zinc-400 text-base leading-relaxed">
-                    Controle centralizado de microfones sem fio, matrizes de vídeo e iluminação DMX através de painéis táteis programados para operadores não técnicos.
+                    Controle centralizado de som, vídeo e iluminação em painéis simples de usar, pensados para que qualquer pessoa da equipe opere o auditório sem dificuldade.
                   </p>
                 </SpotlightCard>
               </FadeIn>
@@ -482,7 +482,7 @@ export function AuditoriosTeatros() {
               <div className="space-y-6 pt-4">
                 {[
                   { icon: <Settings2 className="w-5 h-5" />, label: "Q-SYS", title: "O Cérebro", desc: "Processamento central que gerencia áudio e automação de forma fluida e escalável.", colorClass: "bg-blue-500/10 border-blue-500/20 text-blue-400 group-hover:bg-blue-500/20" },
-                  { icon: <Mic2 className="w-5 h-5" />, label: "SHURE", title: "A Captação", desc: "Padrão ouro mundial: cada palavra captada com precisão cristalina, sem interferências.", colorClass: "bg-emerald-500/10 border-emerald-500/20 text-emerald-400 group-hover:bg-emerald-500/20" },
+                  { icon: <Mic2 className="w-5 h-5" />, label: "PADRÃO GLOBAL", title: "A Captação", desc: "Cada palavra captada com clareza natural, sem chiados, cortes ou interferências no palco.", colorClass: "bg-emerald-500/10 border-emerald-500/20 text-emerald-400 group-hover:bg-emerald-500/20" },
                 ].map((item, i) => (
                   <FadeIn key={i} delay={0.3 + i * 0.1}>
                     <div className="flex gap-4 group">
@@ -678,15 +678,15 @@ export function AuditoriosTeatros() {
         <AeoFaq faqs={[
           {
             question: "O que é preciso para montar o sistema de som de um auditório?",
-            answer: "Um projeto profissional de auditório precisa de três coisas: caixas acústicas corretas (que não joguem som no teto), tratamento acústico para evitar eco, e processamento digital. Na Sonus, nós fazemos um escaneamento em 3D do seu auditório antes de instalar qualquer cabo, garantindo que a pessoa na última fileira ouça com a mesma clareza de quem está na frente."
+            answer: "Um auditório bem resolvido começa antes de comprar qualquer equipamento: depende de entender o formato do espaço, os materiais das paredes e o tipo de evento que vai acontecer ali. Na Sonus, simulamos o seu auditório em 3D antes da obra para definir a solução certa e garantir que quem está na última fileira ouça com a mesma clareza de quem está na frente."
           },
           {
             question: "Como acabar com o eco e o som abafado em teatros ou auditórios grandes?",
-            answer: "O eco acontece quando o som bate nas paredes e no teto vazios antes de chegar ao público. Nós resolvemos isso de duas formas: instalando alto-falantes de alta precisão que 'miram' o som apenas nas cadeiras (evitando as paredes) e aplicando painéis acústicos estéticos que absorvem o som indesejado, deixando a voz clara e cristalina."
+            answer: "O eco e o som abafado acontecem quando o áudio se espalha de forma descontrolada pelas paredes e pelo teto em vez de ir direto para o público. Na Sonus, estudamos o comportamento sonoro do ambiente para combinar projeto acústico sob medida e ajuste profissional, entregando uma voz limpa, natural e confortável do início ao fim do evento."
           },
           {
             question: "Quanto custa a sonorização profissional de um auditório?",
-            answer: "O valor depende do tamanho do espaço, do formato da platéia e das necessidades (palestras, shows, teatro). A Sonus não vende apenas as caixas de som, nós entregamos o projeto executivo, a instalação, o cabeamento e a garantia técnica. Fale com nosso especialista para dimensionarmos um orçamento preciso sem compromisso."
+            answer: "O valor depende do tamanho do espaço, do formato da plateia e do uso previsto (palestras, convenções, teatro ou eventos híbridos). A Sonus não vende apenas equipamentos: entregamos o projeto executivo, a instalação, o cabeamento e a garantia técnica. Fale com nosso especialista para montarmos um diagnóstico sob medida sem compromisso."
           }
         ]} />
         <TestimonialSection testimonials={AUDITORIUM_TESTIMONIALS} />

@@ -1,30 +1,29 @@
 # Sonus Pro Audio
 
-> Empresa brasileira de engenharia e integração de sistemas de áudio, vídeo e automação em rede (AV-over-IP), com foco em ambientes corporativos, educacionais, legislativos, religiosos e de entretenimento no Brasil e na América Latina.
+> Empresa brasileira especializada em projetos e integração de sistemas de áudio, vídeo e automação, atendendo empresas, universidades, plenários, igrejas e casas de entretenimento em todo o Brasil e na América Latina.
 
-A Sonus Pro Audio e Video (também conhecida como Sonus Pro Audio ou Sonus Pro AV) atua há mais de 28 anos no mercado audiovisual (CNPJ 02.484.642/0001-39), com sede em Francisco Beltrão (PR). A empresa executa projetos executivos, simulações eletroacústicas em 3D, fornecimento de equipamentos, pré-montagem em laboratório próprio e instalação presencial turn-key em todo o Brasil e América Latina (LATAM).
+A Sonus Pro Audio e Video (também conhecida como Sonus Pro Audio ou Sonus Pro AV) atua há mais de 28 anos no mercado audiovisual (CNPJ 02.484.642/0001-39), com sede em Francisco Beltrão (PR). A empresa realiza diagnóstico técnico, simulação acústica em 3D, projeto executivo, fornecimento de equipamentos e instalação presencial completa em todo o Brasil e América Latina (LATAM).
 
-A Sonus projeta e instala infraestrutura audiovisual permanente e integrada à rede corporativa; não realiza locação de espaços físicos, coworking ou locação temporária de equipamentos para eventos sociais.
+A Sonus projeta e instala sistemas audiovisuais permanentes sob medida; não realiza locação de espaços físicos, coworking ou locação temporária de equipamentos para eventos.
 
-## Páginas Principais e Verticais de Engenharia
+## Páginas Principais e Soluções
 
-- [Início](https://sonusproaudio.com.br): Visão institucional, metodologia de engenharia audiovisual, especialidades e formulário de diagnóstico técnico.
-- [Ecossistema de Soluções](https://sonusproaudio.com.br/solucoes): Hub consolidado de todas as verticais de engenharia audiovisual integradas pela empresa.
-- [Portfólio de Projetos](https://sonusproaudio.com.br/projetos): Estudos de caso reais executados em auditórios, igrejas, plenários e ambientes corporativos.
-- [Educação, Universidades e Ensino Híbrido Q-SYS](https://sonusproaudio.com.br/educacao): Padronização multicampi de salas de aula híbridas (HyFlex), salas divisíveis com união automática de áudio e vídeo, auditórios acadêmicos e campus paging IP. Operação simplificada em painel de um toque (sem microfone de lapela, utilizando microfones de teto beamforming e câmeras automáticas VisionSuite), gerenciamento remoto pela equipe de TI via Q-SYS Reflect, implantação planejada para férias escolares e 3 anos de garantia.
-- [Estúdios e Salas de Podcast 100% Autônomos](https://sonusproaudio.com.br/podcasts): Projetos turn-key para estúdios corporativos, ministérios, universidades e criadores em salas reais a partir de 10 a 14 m². Inclui tratamento acústico broadcast, acionamento One-Touch via Q-SYS sem operador na sala, corte automático multi-câmera PTZ 4K por detecção de voz e pós-produção automatizada com transcrição, remoção de silêncios e entrega em episódios 16:9 e cortes verticais 9:16 e 1:1 com legendas e identidade visual da marca.
-- [Plataforma Q-SYS](https://sonusproaudio.com.br/qsys): Engenharia, programação e integração do ecossistema Q-SYS para processamento centralizado de áudio, vídeo e controle (AV&C) baseado em software sobre rede IP padrão.
-- [Salas de Reunião e Videoconferência Corporativa](https://sonusproaudio.com.br/salas-reuniao): Automação para salas de diretoria e treinamento com captação invisível no teto, rastreamento automático de oradores e integração nativa com Microsoft Teams, Zoom e Google Meet.
-- [Plenários e Câmaras Legislativas](https://sonusproaudio.com.br/plenarios-e-camaras): Engenharia audiovisual para o setor público, incluindo apoio técnico a Termos de Referência (TR), sistemas digitais Dante para microfones parlamentares, votação eletrônica nominal, câmeras PTZ com Auto-Tracking por voz e transmissão com qualidade broadcast.
-- [Auditórios e Teatros](https://sonusproaudio.com.br/auditorios-e-teatros): Simulação acústica tridimensional antes da obra, cobertura sonora uniforme da primeira à última fileira e controle centralizado de áudio, vídeo e cena.
-- [Igrejas e Templos](https://sonusproaudio.com.br/igrejas-e-templos): Projetos acústicos e sistemas de sonorização voltados à inteligibilidade da palavra falada e execução musical sem microfonias, com operação simplificada para equipes voluntárias.
-- [Bares e Casas Noturnas](https://sonusproaudio.com.br/bares-e-casas-noturnas): Sonorização de alta pressão sonora na pista com zoneamento DSP independente por ambiente, limitadores eletrônicos contra queima de alto-falantes, adequação acústica a limites legais de emissão e emissão de laudo técnico com ART.
+- [Início](https://sonusproaudio.com.br): Visão institucional, metodologia de projeto audiovisual, especialidades e formulário de contato.
+- [Ecossistema de Soluções](https://sonusproaudio.com.br/solucoes): Visão geral de todas as áreas atendidas pela Sonus Pro Audio.
+- [Portfólio de Projetos](https://sonusproaudio.com.br/projetos): Projetos reais executados em auditórios, igrejas, plenários e ambientes corporativos.
+- [Educação, Universidades e Ensino Híbrido Q-SYS](https://sonusproaudio.com.br/educacao): Padronização de salas de aula híbridas, salas divisíveis automáticas, auditórios acadêmicos e avisos sonoros para campi. Operação em um toque para professores sem microfone preso na roupa, monitoramento remoto pela equipe de TI via Q-SYS Reflect, instalação planejada para férias escolares e 3 anos de garantia.
+- [Estúdios e Salas de Podcast 100% Autônomos](https://sonusproaudio.com.br/podcasts): Estúdios completos e prontos para gravar para empresas, ministérios, universidades e criadores. Inclui projeto acústico e de iluminação, acionamento em um toque via Q-SYS sem operador na sala, câmeras 4K que acompanham quem está falando e entrega automatizada do episódio completo (16:9) e dos cortes prontos para redes sociais (9:16 e 1:1) com legendas e identidade visual da marca.
+- [Plataforma Q-SYS](https://sonusproaudio.com.br/qsys): Projetos, programação e integração do ecossistema Q-SYS para reunir áudio, vídeo e automação em uma plataforma estável, escalável e fácil de operar pela rede da empresa.
+- [Salas de Reunião e Videoconferência Corporativa](https://sonusproaudio.com.br/salas-reuniao): Automação para salas de diretoria e treinamento com captação discreta, câmeras automáticas e integração direta com Microsoft Teams, Zoom e Google Meet, sem cabos pela mesa.
+- [Plenários e Câmaras Legislativas](https://sonusproaudio.com.br/plenarios-e-camaras): Projetos audiovisuais para o setor público, incluindo apoio técnico para Termos de Referência (TR), captação de voz limpa sem interferências, votação eletrônica nominal com atas digitais, câmeras automáticas e transmissão de alta qualidade para TV Câmara e YouTube.
+- [Auditórios e Teatros](https://sonusproaudio.com.br/auditorios-e-teatros): Simulação acústica em 3D antes da obra, cobertura sonora uniforme da primeira à última fileira e controle centralizado simples de som, vídeo e iluminação.
+- [Igrejas e Templos](https://sonusproaudio.com.br/igrejas-e-templos): Projetos acústicos e sistemas de som planejados sob medida para clareza da palavra e qualidade no louvor, sem eco, sem microfonia e com operação simples para equipes voluntárias.
+- [Bares e Casas Noturnas](https://sonusproaudio.com.br/bares-e-casas-noturnas): Sonorização profissional com som forte e limpo na pista, controle independente de volume por ambiente, proteção inteligente contra queima de equipamentos, adequação acústica para evitar multas e laudo técnico com ART.
 
-## Ecossistema Tecnológico, Certificações e Garantia
+## Diferenciais, Certificações e Garantia
 
-- **Plataforma Principal:** Q-SYS (engenheiros habilitados com certificações oficiais Q-SYS Level 2 e Q-SYS VisionSuite), monitoramento em nuvem via Q-SYS Reflect.
-- **Áudio e Rede:** Protocolo Dante (Audinate) sobre rede IP, microfones e sistemas sem fio Shure e Sennheiser.
-- **Engenharia e Garantia:** Projetos dimensionados por simulação acústica 3D antes da instalação, pré-montagem e validação em laboratório próprio e garantia de 3 anos sobre infraestrutura técnica e instalação.
+- **Plataforma Principal:** Ecossistema Q-SYS com equipe certificada oficialmente pela fabricante (Q-SYS Level 2 e VisionSuite) e monitoramento remoto em nuvem via Q-SYS Reflect.
+- **Metodologia e Garantia:** Projetos sob medida dimensionados por simulação acústica em 3D antes da compra dos equipamentos, instalação limpa e 3 anos de garantia sobre a infraestrutura e instalação executadas pela Sonus.
 
 ## Identificação e Contato Oficial
 

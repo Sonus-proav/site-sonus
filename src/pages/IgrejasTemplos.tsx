@@ -672,15 +672,15 @@ export function IgrejasTemplos() {
       <AeoFaq faqs={[
         {
           question: "Por que o som da minha igreja dá tanto eco e ninguém entende o pastor?",
-          answer: "Igrejas costumam ter pisos lisos, paredes altas e muito vidro, o que faz o som 'bater e voltar' várias vezes, embolando as palavras. A Sonus resolve isso instalando caixas de som modernas e altamente direcionais, e alinhando o som no computador para que a voz chegue perfeitamente clara aos fiéis, sem eco."
+          answer: "Igrejas costumam ter pisos lisos, teto alto e muito vidro, o que faz o som bater nas superfícies e voltar embolando as palavras. A Sonus faz um estudo completo do templo para projetar e ajustar o som de forma que a voz do pastor chegue limpa e clara até a última fileira, sem eco e sem precisar aumentar o volume no máximo."
         },
         {
           question: "Qual o melhor sistema de som para uma igreja grande?",
-          answer: "Não existe uma 'caixa mágica', mas sim o projeto certo. Para igrejas grandes, costumamos usar sistemas 'Line Array' suspensos, que distribuem o áudio uniformemente da primeira à última fileira. Nós da Sonus desenhamos o projeto em 3D antes de qualquer compra, para garantir que não haverá pontos cegos no templo."
+          answer: "Não existe uma 'caixa mágica' nem uma fórmula pronta que sirva para todo templo. O sistema ideal depende do tamanho da igreja, da altura do teto, dos materiais do ambiente e do estilo do culto. Por isso, a Sonus simula o templo em 3D antes de indicar qualquer equipamento — garantindo som uniforme da primeira à última fileira e evitando gastos com compras erradas."
         },
         {
           question: "Como diminuir o barulho dos instrumentos e bateria no altar da igreja?",
-          answer: "A melhor solução é retirar as caixas de retorno do chão (que poluem o som para a plateia) e implementar retornos de fone de ouvido (In-Ear) para os músicos, combinados com um isolamento em acrílico (aquário) para a bateria. Isso 'limpa' o som geral da igreja, dando clareza para a palavra e para o louvor."
+          answer: "Quando o volume no altar fica alto demais, o som dos instrumentos invade os microfones e atrapalha quem está ouvindo na igreja. Como cada banda e cada templo têm uma dinâmica própria, avaliamos o espaço no projeto para equilibrar o controle acústico do palco com o som geral da igreja — deixando o louvor envolvente e a palavra sempre clara."
         }
       ]} />
       <TestimonialSection testimonials={CHURCH_TESTIMONIALS} />

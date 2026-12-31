@@ -34,7 +34,7 @@ export function MeetingRoomsLanding() {
   useEffect(() => {
     if (!location.hash) window.scrollTo(0, 0)
   }, [location.pathname, location.hash])
-  const [activeTab, setActiveTab] = useState("Microfone Shure")
+  const [activeTab, setActiveTab] = useState("Captação de Voz")
   const [callState, setCallState] = useState<"idle" | "ringing" | "connected">("idle")
   const [callTimer, setCallTimer] = useState(0)
   const [micMuted, setMicMuted] = useState(false)
@@ -180,7 +180,7 @@ export function MeetingRoomsLanding() {
       "serviceType": "Automação de Salas de Reunião Corporativas",
       "provider": { "@id": ORG_ID },
       "areaServed": SONUS_ORGANIZATION.areaServed,
-      "description": "Empresa que projeta e instala salas de reunião corporativas, videoconferência de alta performance e sonorização (Shure, Q-SYS, Zoom, Teams)."
+      "description": "Empresa que projeta e instala salas de reunião corporativas, videoconferência de alta performance e sonorização integrada com Q-SYS, Zoom, Microsoft Teams e Google Meet."
     },
     buildBreadcrumb([
       { name: "Início", path: "/" },
@@ -288,9 +288,9 @@ export function MeetingRoomsLanding() {
                   {/* Sidebar Nav */}
                   <div className="w-full md:w-16 flex flex-row md:flex-col gap-2 shrink-0">
                     {[
-                      { icon: <Mic className="w-5 h-5" />, label: "Microfone Shure" },
+                      { icon: <Mic className="w-5 h-5" />, label: "Captação de Voz" },
                       { icon: <Video className="w-5 h-5" />, label: "Videoconferência" },
-                      { icon: <Camera className="w-5 h-5" />, label: "Câmeras Auto-Track" },
+                      { icon: <Camera className="w-5 h-5" />, label: "Câmeras Automáticas" },
                       { icon: <Cast className="w-5 h-5" />, label: "Apresentação sem Fio" },
                     ].map((item, i) => (
                       <button key={i} onClick={() => setActiveTab(item.label)} title={item.label} className={`flex items-center justify-center p-3 rounded-xl transition-all h-12 w-12 ${activeTab === item.label ? 'bg-emerald-600 text-white shadow-[0_0_15px_rgba(16,185,129,0.5)]' : 'bg-white/5 text-zinc-500 hover:bg-white/10 hover:text-white'}`}>
@@ -335,7 +335,7 @@ export function MeetingRoomsLanding() {
                         </div>
                       )}
                     </div>
-                  ) : activeTab === "Microfone Shure" ? (
+                  ) : activeTab === "Captação de Voz" ? (
                     <div className="flex-1 flex flex-col bg-black/40 border border-white/5 rounded-2xl p-4 relative overflow-hidden animate-in fade-in">
                       <div className="absolute top-4 left-4 flex items-center gap-2 z-20">
                         <Target className="w-4 h-4 text-emerald-400" />
@@ -508,9 +508,9 @@ export function MeetingRoomsLanding() {
                 <div className="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center mb-6 text-purple-400">
                   <Settings className="w-6 h-6" />
                 </div>
-                <h3 className="text-xl font-bold text-white mb-3">Captação de Áudio Array</h3>
+                <h3 className="text-xl font-bold text-white mb-3">Captação de Voz Invisível</h3>
                 <p className="text-zinc-400 text-sm leading-relaxed">
-                  Implementação de microfones de teto com rastreamento de voz e cancelamento de eco (AEC). Elimina cabeamento na mesa e garante que todos os participantes sejam ouvidos com clareza.
+                  A voz de todos os participantes é captada com clareza de qualquer ponto da sala, sem cabos na mesa e sem eco durante a chamada.
                 </p>
               </SpotlightCard>
             </FadeIn>
@@ -524,13 +524,13 @@ export function MeetingRoomsLanding() {
                     </div>
                     <h3 className="text-2xl font-bold text-white mb-4">Controle Centralizado na Mesa</h3>
                     <p className="text-zinc-400 leading-relaxed text-lg">
-                      Telas touch screen (UCI) customizadas. Um único painel gerencia a chamada de vídeo, o volume do sistema, as cortinas e a iluminação.
+                      Painéis touch screen personalizados para a sua empresa. Em uma única tela, você controla a chamada de vídeo, o volume da sala, as cortinas e a iluminação.
                     </p>
                   </div>
                   <div className="w-full md:w-1/2 bg-black rounded-2xl p-4 border border-white/5 relative overflow-hidden h-64 md:h-72">
-                    <img src="/ease-focus-sim.webp" className="w-full h-full object-cover rounded-xl opacity-80" alt="Simulação EASE Focus" />
+                    <img src="/ease-focus-sim.webp" className="w-full h-full object-cover rounded-xl opacity-80" alt="Simulação acústica 3D da sala de reunião" />
                     <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                      <span className="bg-emerald-500/20 text-emerald-400 font-mono text-xs md:text-sm px-4 py-2 border border-emerald-500/30 rounded backdrop-blur shadow-xl">Simulação EASE Focus Finalizada</span>
+                      <span className="bg-emerald-500/20 text-emerald-400 font-mono text-xs md:text-sm px-4 py-2 border border-emerald-500/30 rounded backdrop-blur shadow-xl">Simulação Acústica 3D Validada</span>
                     </div>
                   </div>
                 </div>
@@ -672,15 +672,15 @@ export function MeetingRoomsLanding() {
         <AeoFaq faqs={[
           {
             question: "Como acabar com o chiado, microfonia e o eco na nossa sala de reunião?",
-            answer: "O segredo não está em comprar equipamentos mais caros e soltos, mas na integração correta. Nós instalamos microfones invisíveis no teto que rastreiam automaticamente quem está falando, e utilizamos um \"Cérebro\" (Processador DSP) que corta eletronicamente o eco da sala e o barulho do ar-condicionado em tempo real."
+            answer: "O segredo não está em comprar equipamentos mais caros e soltos, mas no projeto e na integração certa para o seu espaço. A Sonus analisa a acústica e o formato da sala para criar um sistema discreto que elimina o eco, a microfonia e o ruído de fundo — deixando a conversa limpa para quem está na mesa e para quem participa online."
           },
           {
             question: "É possível fazer videoconferência sem aquele monte de cabos na mesa?",
-            answer: "Sim! Montamos salas de alto padrão onde toda a tecnologia fica escondida no teto e nos bastidores. Você controla as câmeras, as luzes e inicia a sua reunião no Microsoft Teams, Zoom ou Google Meet com apenas um toque em um painel discreto e elegante na mesa. Zero cabos enrolados."
+            answer: "Sim! Montamos salas de alto padrão onde toda a tecnologia fica discreta e fora do caminho. Você controla as câmeras, a iluminação e inicia sua reunião no Microsoft Teams, Zoom ou Google Meet com apenas um toque em um painel elegante na mesa. Zero cabos enrolados."
           },
           {
             question: "Qual o melhor equipamento de áudio e vídeo para sala de diretoria?",
-            answer: "O melhor sistema é aquele que ninguém percebe que está lá. Para diretorias, recomendamos câmeras de enquadramento automático (que focam sozinhas em quem fala), microfones embutidos no teto e o ecossistema Q-SYS, que gerencia tudo de forma infalível e segura pela rede de TI da empresa."
+            answer: "O melhor sistema é aquele que funciona em um toque e que ninguém percebe que está lá. Em vez de uma lista pronta de equipamentos, definimos cada detalhe de acordo com o tamanho da sala, o formato da mesa e a rotina da diretoria — usando o ecossistema Q-SYS para integrar som, vídeo e controle com estabilidade pela rede da empresa."
           }
         ]} />
         <TestimonialSection testimonials={CORPORATE_TESTIMONIALS} />

@@ -344,7 +344,7 @@ export function QSysLanding() {
                               <SlidersHorizontal className="w-5 h-5 md:w-6 md:h-6" />
                               <div>
                                 <span className="block font-semibold text-sm md:text-lg">Volume {activeFauxScene === "presentation" ? 'Sala (Apresentação)' : 'Recepção Teams'}</span>
-                                <span className="text-xs text-zinc-500 font-mono">Q-SYS DSP Automix Ativo</span>
+                                <span className="text-xs text-zinc-500 font-mono">Áudio Inteligente Q-SYS Ativo</span>
                               </div>
                             </div>
                             <span className="text-2xl md:text-4xl font-black text-white">{activeFauxScene === "presentation" ? '75%' : '60%'}</span>
@@ -362,8 +362,8 @@ export function QSysLanding() {
                       <div className="flex-1 flex items-center justify-center animate-in fade-in zoom-in-95 duration-500">
                         <div className="text-center p-8 bg-zinc-950/50 rounded-[2rem] border border-white/5 backdrop-blur-sm max-w-sm w-full mx-auto shadow-2xl">
                           <Mic className="w-16 h-16 mx-auto mb-6 text-blue-500 opacity-60 drop-shadow-[0_0_15px_rgba(59,130,246,0.5)]" />
-                          <h3 className="text-2xl font-bold text-white mb-3">Topologia Baseada em TI</h3>
-                          <p className="text-sm text-zinc-400">Roteamento de áudio, vídeo e comandos de controle trafegam através de switches de rede padrão, eliminando cabeamento analógico dedicado e reduzindo pontos de falha no rack.</p>
+                          <h3 className="text-2xl font-bold text-white mb-3">Tudo Integrado na Rede da Empresa</h3>
+                          <p className="text-sm text-zinc-400">Som, vídeo e controle trabalham juntos pela própria rede de TI, eliminando emaranhados de cabos antigos e reduzindo falhas no dia a dia.</p>
                         </div>
                       </div>
                     )}
@@ -372,8 +372,8 @@ export function QSysLanding() {
                       <div className="flex-1 flex items-center justify-center animate-in fade-in zoom-in-95 duration-500">
                         <div className="text-center p-8 bg-zinc-950/50 rounded-[2rem] border border-white/5 backdrop-blur-sm max-w-sm w-full mx-auto shadow-2xl">
                           <Video className="w-16 h-16 mx-auto mb-6 text-purple-500 opacity-60 drop-shadow-[0_0_15px_rgba(168,85,247,0.5)]" />
-                          <h3 className="text-2xl font-bold text-white mb-3">Processamento e Automação (Scripting)</h3>
-                          <p className="text-sm text-zinc-400">Motor de controle aberto que permite desenvolvimento de lógicas customizadas e integração nativa com equipamentos de terceiros (projetores, ar-condicionado, iluminação).</p>
+                          <h3 className="text-2xl font-bold text-white mb-3">Automação Sob Medida</h3>
+                          <p className="text-sm text-zinc-400">O Q-SYS conversa com todo o ambiente — integrando câmeras, telas, projetores, ar-condicionado e iluminação para funcionar em conjunto sem complicação.</p>
                         </div>
                       </div>
                     )}
@@ -382,8 +382,8 @@ export function QSysLanding() {
                       <div className="flex-1 flex items-center justify-center animate-in fade-in zoom-in-95 duration-500">
                         <div className="text-center p-8 bg-zinc-950/50 rounded-[2rem] border border-white/5 backdrop-blur-sm max-w-sm w-full mx-auto shadow-2xl">
                           <Settings className="w-16 h-16 mx-auto mb-6 text-emerald-500 opacity-60 drop-shadow-[0_0_15px_rgba(16,185,129,0.5)]" />
-                          <h3 className="text-2xl font-bold text-white mb-3">Interfaces de Controle (UCI)</h3>
-                          <p className="text-sm text-zinc-400">Criação de painéis touch screen de operação totalmente configuráveis, permitindo que a TI padronize a experiência do usuário final em dezenas de salas diferentes de forma centralizada.</p>
+                          <h3 className="text-2xl font-bold text-white mb-3">Painéis Simples de Usar</h3>
+                          <p className="text-sm text-zinc-400">Criamos telas touch screen padronizadas e intuitivas, para que qualquer pessoa use desde a sala de reunião até o auditório do mesmo jeito.</p>
                         </div>
                       </div>
                     )}
@@ -435,7 +435,7 @@ export function QSysLanding() {
               A arquitetura do futuro <br className="hidden md:block" />não usa cabos analógicos.
             </h2>
             <p className="text-lg text-zinc-400 max-w-2xl mx-auto">
-              O ecossistema Q-SYS processa áudio, vídeo e controle de automação puramente através de rede IP padronizada.
+              O ecossistema Q-SYS reúne áudio, vídeo e automação em uma única plataforma confiável rodando na rede da sua empresa.
             </p>
           </FadeIn>
 
@@ -447,13 +447,13 @@ export function QSysLanding() {
                   <div className="w-14 h-14 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center mb-6 text-blue-400 group-hover:scale-110 transition-transform">
                     <Cpu className="w-7 h-7" />
                   </div>
-                  <h3 className="text-3xl font-bold text-white mb-4">Processamento via Software</h3>
+                  <h3 className="text-3xl font-bold text-white mb-4">Inteligência em Software, Menos Caixas no Rack</h3>
                   <p className="text-zinc-400 leading-relaxed text-lg flex-1">
-                    Enquanto sistemas antigos precisam de hardware físico para cada função (matriz, cancelador de eco, processador de vídeo), o Q-SYS executa tudo isso via software em um único Core processador padrão de TI. Atualizações remotas, segurança em rede e zero obsolescência.
+                    Enquanto sistemas antigos precisam de vários aparelhos separados para cada função, o Q-SYS centraliza tudo em uma plataforma moderna baseada em software. O resultado é menos equipamento dando defeito, atualizações fáceis à distância e um sistema pronto para crescer junto com a empresa.
                   </p>
                   <div className="mt-8 pt-6 border-t border-white/5 flex flex-wrap gap-4 text-sm text-zinc-500 font-mono">
-                    <span className="flex items-center gap-1"><CheckCircle2 className="w-4 h-4 text-blue-400" /> Criptografia 802.1x</span>
-                    <span className="flex items-center gap-1"><CheckCircle2 className="w-4 h-4 text-blue-400" /> Escalonável Infinitamente</span>
+                    <span className="flex items-center gap-1"><CheckCircle2 className="w-4 h-4 text-blue-400" /> Segurança de Rede Corporativa</span>
+                    <span className="flex items-center gap-1"><CheckCircle2 className="w-4 h-4 text-blue-400" /> Cresce com a Sua Empresa</span>
                   </div>
                 </div>
               </SpotlightCard>
@@ -468,7 +468,7 @@ export function QSysLanding() {
                   </div>
                   <h3 className="text-xl font-bold text-white mb-3">Padrão Corporativo</h3>
                   <p className="text-zinc-400 text-sm leading-relaxed flex-1">
-                    A mesma interface (e código) na sala de 4 lugares e no auditório de 400.
+                    A mesma facilidade de uso na sala de 4 lugares e no auditório de 400.
                   </p>
                 </SpotlightCard>
               </FadeIn>
@@ -480,7 +480,7 @@ export function QSysLanding() {
                   </div>
                   <h3 className="text-xl font-bold text-white mb-3">Salas Autônomas</h3>
                   <p className="text-zinc-400 text-sm leading-relaxed flex-1">
-                    Câmeras AI rastreiam fala ativando recursos sem precisar de toques.
+                    Câmeras inteligentes acompanham quem está falando sem precisar de operador.
                   </p>
                 </SpotlightCard>
               </FadeIn>
@@ -721,7 +721,7 @@ export function QSysLanding() {
           },
           {
             question: "A Sonus faz a instalação e configuração do Q-SYS?",
-            answer: "Sim, nossa equipe possui certificações oficiais Técnicas e Comerciais Q-SYS. Desde o dimensionamento da rede, compra dos processadores, cabeamento estruturado e criação da interface (painéis touch screen), entregamos o ecossistema Q-SYS operando com excelência e garantia."
+            answer: "Sim. Nossa equipe possui certificações oficiais Q-SYS e cuida de tudo: do estudo do ambiente e projeto executivo até a instalação, criação dos painéis de controle, treinamento da equipe e garantia."
           }
         ]} />
         <TestimonialSection testimonials={CORPORATE_TESTIMONIALS} />

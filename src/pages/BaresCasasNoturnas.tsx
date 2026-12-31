@@ -64,7 +64,7 @@ const StageBoxVisual = memo(function StageBoxVisual() {
          ))}
 
          <div className="text-center mb-8 relative z-10">
-            <span className="text-[10px] text-zinc-500 font-mono tracking-[0.3em] uppercase block mb-1">Entrada DSP L/R</span>
+            <span className="text-[10px] text-zinc-500 font-mono tracking-[0.3em] uppercase block mb-1">Painel de Palco</span>
             <div className="h-px w-1/2 bg-gradient-to-r from-transparent via-zinc-600 to-transparent mx-auto" />
          </div>
          
@@ -94,7 +94,7 @@ const StageBoxVisual = memo(function StageBoxVisual() {
                      <div className="w-6 h-8 bg-gradient-to-b from-zinc-300 to-zinc-400 rounded-t-sm -mt-6 border-x border-zinc-400 shadow-inner" />
                      <div className="w-full h-full bg-gradient-to-b from-zinc-700 to-[#050505] px-2 flex justify-center py-2 relative border-x border-zinc-600">
                         <div className="w-full h-full bg-[#111] rounded-sm shadow-inner" />
-                        <div className="absolute bottom-2 left-1/2 -translate-x-1/2 text-[5px] text-zinc-500 font-mono rotate-90 whitespace-nowrap tracking-widest">SANTO ANGELO</div>
+                        <div className="absolute bottom-2 left-1/2 -translate-x-1/2 text-[5px] text-zinc-500 font-mono rotate-90 whitespace-nowrap tracking-widest">SONUS PRO</div>
                      </div>
                      {/* Cable Drop */}
                      <div className="w-3 h-24 bg-[#1a1a1a] absolute top-full shadow-[inset_0_0_10px_rgba(0,0,0,0.8)] border-l border-zinc-800 rounded-b-full" />
@@ -157,7 +157,7 @@ const CertificadoART = memo(function CertificadoART() {
 const objectives = [
   "Sonorizar meu bar / casa noturna do zero",
   "Parar de receber multas e reclamações de vizinhos",
-  "Proteger minhas caixas de som com limitador DSP",
+  "Proteger minhas caixas de som contra queima",
   "Laudo acústico (ART) para renovação de alvará",
   "Padronizar o palco para DJs e bandas",
 ]
@@ -165,35 +165,35 @@ const objectives = [
 const faqs = [
   {
     question: "O laudo é aceito pela Prefeitura e Ministério Público?",
-    answer: "Sim. O projeto inclui a ART (Anotação de Responsabilidade Técnica) assinada por engenheiro habilitado, válida para defesa de autuações e emissão/renovação de alvarás de funcionamento."
+    answer: "Sim. O projeto inclui a ART (Anotação de Responsabilidade Técnica) assinada por engenheiro habilitado, válida para defesa de autuações e emissão ou renovação de alvarás de funcionamento."
   },
   {
     question: "E se a banda ou DJ trouxer a própria mesa de som?",
-    answer: "Sem problemas. O técnico da banda conecta as saídas L/R da mesa dele no nosso painel de parede (Plug & Play). O sinal passa obrigatoriamente pelo processador DSP da casa, que otimiza o som para o seu ambiente e aplica os limites de volume antes de enviar para as caixas. A banda mixa do jeito dela, mas você não sofre com caixas queimadas."
+    answer: "Sem problemas. Preparamos pontos de conexão práticos no palco para a banda ou o DJ ligarem o equipamento com rapidez e segurança. Todo o áudio passa pela proteção inteligente da casa, que mantém a qualidade do som e os limites seguros para o seu ambiente — a banda trabalha tranquila e você não corre risco de queimar caixas."
   },
   {
-    question: "O limite do processador vai deixar a festa sem graça ou o som 'baixo'?",
-    answer: "Muito pelo contrário. Um som distorcido e 'rachando' irrita o público e vaza longe para o vizinho. O DSP entrega um áudio cristalino e com muito 'peso' nos graves na pista (onde deve estar), mas corta os picos desnecessários que geram a queima de equipamentos e as multas. O público tem uma experiência de festival e você tem paz de espírito."
+    question: "O controle de volume vai deixar a festa sem graça ou o som 'baixo'?",
+    answer: "Muito pelo contrário. Um som distorcido e 'rachando' cansa o público e incomoda a vizinhança. Com o sistema bem projetado e ajustado, a pista tem som limpo, forte e com graves presentes onde precisa, sem os excessos que causam distorção, queima de equipamentos e multas. O público aproveita a noite e você trabalha em paz."
   },
   {
     question: "O DJ sempre queima meus alto-falantes. Como o sistema previne isso?",
-    answer: "Nós implementamos limitadores de pico e RMS direto no cérebro do sistema (DSP). Mesmo que o DJ coloque a mesa de som no 'vermelho' e tente forçar, o DSP atua como um escudo invisível, comprimindo o sinal musicalmente antes que ele chegue aos amplificadores. O som continua incrível, mas suas caixas nunca mais vão queimar."
+    answer: "Nós projetamos uma proteção inteligente integrada ao sistema da casa. Mesmo quando o DJ ou a banda tentam forçar o volume no máximo, o sistema segura o excesso automaticamente sem estragar a música, protegendo seus equipamentos noite após noite."
   },
   {
     question: "A adequação acústica vai estragar a decoração e o design do meu bar?",
-    answer: "De forma alguma. Nosso foco é a 'Engenharia Invisível'. Trabalhamos junto com o seu arquiteto para posicionar as caixas e painéis acústicos de forma que eles se integrem à identidade visual da casa. Você não verá fios soltos ou equipamentos improvisados pendurados."
+    answer: "De forma alguma. Trabalhamos junto com o seu arquiteto para integrar todo o som e o tratamento acústico ao visual da casa, sem fios soltos nem equipamentos improvisados chamando atenção."
   },
   {
     question: "O bar precisa ficar fechado por muitos dias para a instalação?",
-    answer: "Não. Sabemos que bar fechado é prejuízo. Nossa engenharia é pré-montada e testada no laboratório da Sonus. A instalação física das Stage Boxes e dos processadores é feita de forma extremamente ágil, geralmente nos dias da semana em que a casa não abre, sem impactar o seu faturamento de final de semana."
+    answer: "Não. Sabemos que casa fechada é prejuízo. Nós preparamos e testamos o sistema antes de ir até o local, para que a instalação seja rápida e organizada nos dias em que a casa não abre — sem atrapalhar o seu movimento de fim de semana."
   },
 ]
 
 const marqueeLogos = [
   { type: "img" as const, src: "/qsys-logo.png", alt: "Q-SYS", className: "h-8 md:h-10" },
-  { type: "text" as const, label: "Dante" },
-  { type: "img" as const, src: "/shure-logo.png", alt: "Shure", className: "h-6 md:h-8" },
-  { type: "text" as const, label: "SANTO ANGELO" },
+  { type: "text" as const, label: "ENGENHARIA 3D" },
+  { type: "text" as const, label: "PROTEÇÃO INTELIGENTE" },
+  { type: "text" as const, label: "LAUDO ART" },
 ]
 
 
@@ -477,7 +477,7 @@ export function BaresCasasNoturnas() {
                          </div>
                          <h3 className="text-2xl sm:text-3xl font-black tracking-tight mb-4 text-white leading-tight">Limitação Digital de Volume (Zero Multas)</h3>
                          <p className="text-zinc-400 text-base font-light leading-relaxed mb-6 max-w-md">
-                           Dispersão sonora matemática. <strong>105dB cravados na pista</strong>, e silêncio absoluto na rua para proteger seu alvará.
+                           Controle inteligente de volume por ambiente. <strong>Som forte e limpo na pista</strong>, sem incomodar a vizinhança e protegendo o seu alvará.
                          </p>
                       </div>
                       
@@ -544,7 +544,7 @@ export function BaresCasasNoturnas() {
                          </div>
                          <h3 className="text-2xl font-black tracking-tight mb-3 text-white leading-tight">Laudo Técnico com ART</h3>
                          <p className="text-zinc-400 text-sm font-light leading-relaxed">
-                           Medições com sonômetro Classe 1 e Anotação de Responsabilidade Técnica assinada por engenheiro habilitado, para defender autuações e renovar o seu alvará.
+                           Medições técnicas certificadas e Anotação de Responsabilidade Técnica (ART) assinada por engenheiro habilitado, para defender autuações e renovar o seu alvará.
                          </p>
                       </div>
                       

@@ -40,9 +40,9 @@ const STAGES: PipelineStage[] = [
     step: "01",
     shortTitle: "One-Touch Q-SYS",
     title: "Toque único para ligar o estúdio inteiro.",
-    kicker: "Orquestração Q-SYS na Sala",
+    kicker: "Automação Q-SYS na Sala",
     summary:
-      "O convidado e o executivo entram na sala sem técnicos. Ao tocar em 'Iniciar Gravação' no painel Q-SYS, luzes cênicas, microfones com tratamento broadcast, acústica e gravadores multipista entram no ar em segundos.",
+      "O convidado e o executivo entram na sala sem técnicos. Ao tocar em 'Iniciar Gravação' no painel Q-SYS, iluminação, som, câmeras e gravação entram no ar sozinhos em poucos segundos.",
     highlights: [
       "Zero ajuste manual de ganho, iluminação ou câmera antes da fala",
       "Perfis memorizados por convidado ou formato de programa",
@@ -58,9 +58,9 @@ const STAGES: PipelineStage[] = [
     title: "Câmeras PTZ 4K que dirigem a conversa por voz.",
     kicker: "Direção de Vídeo Inteligente",
     summary:
-      "O processador Q-SYS identifica em milissegundos quem assumiu a palavra, ignora ruídos incidentais como café na xícara ou pigarro, e alterna suavemente entre os planos fechados e o plano geral da mesa.",
+      "O sistema Q-SYS identifica em tempo real quem assumiu a palavra, ignora barulhos rápidos como um copo na mesa e troca de câmera suavemente entre quem fala e o plano geral.",
     highlights: [
-      "Troca orgânica entre câmeras PTZ 4K conforme a cadência do diálogo",
+      "Troca suave entre câmeras 4K acompanhando o ritmo da conversa",
       "Retorno automático ao plano aberto quando há debate simultâneo",
       "Zero operador de corte ou técnico dentro do estúdio",
     ],
@@ -74,11 +74,11 @@ const STAGES: PipelineStage[] = [
     title: "Pós-produção integrada que edita, enquadra e legenda sozinha.",
     kicker: "Motor Inteligente Integrado Sonus",
     summary:
-      "Assim que o botão de encerrar é pressionado, a camada inteligente integrada ao estúdio transcreve toda a conversa, remove silêncios e vícios pela análise de texto, localiza os momentos mais fortes e aplica as fontes, vinhetas e cores oficiais da sua marca.",
+      "Assim que o botão de encerrar é pressionado, nosso sistema inteligente limpa pausas longas, separa os momentos mais fortes da conversa e aplica as fontes, vinhetas e cores oficiais da sua marca.",
     highlights: [
-      "Transcrição automática e edição limpa por texto sem depender de ilha de edição",
-      "Identificação inteligente dos melhores ganchos para redes sociais",
-      "Reenquadramento facial automático com legendas dinâmicas no padrão visual da empresa",
+      "Limpeza automática de pausas sem depender de ilha de edição",
+      "Separação inteligente dos melhores momentos para redes sociais",
+      "Vídeos ajustados para cada formato com legendas no padrão da empresa",
     ],
     metricLabel: "Edição Manual",
     metricValue: "Zero",
@@ -379,24 +379,24 @@ export const AutonomousPipeline = memo(function AutonomousPipeline() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     {[
                       {
-                        label: "Iluminação Cênica (DMX/DALI)",
-                        statusOn: "Keylight 4500K + Fundo Âmbar",
-                        statusOff: "Standby 10%",
+                        label: "Iluminação de Estúdio",
+                        statusOn: "Cena de Gravação Ativa",
+                        statusOff: "Modo Espera",
                       },
                       {
-                        label: "Cadeia de Áudio Q-SYS",
-                        statusOn: "4 Microfones + AEC Broadcast",
+                        label: "Áudio Inteligente Q-SYS",
+                        statusOn: "Voz Limpa e Nivelada",
                         statusOff: "Mudo Seguro",
                       },
                       {
                         label: "Climatização Silenciosa",
-                        statusOn: "22°C • Modo Baixo Ruído",
+                        statusOn: "Ambiente Confortável e Silencioso",
                         statusOff: "Modo Econômico",
                       },
                       {
-                        label: "Captura Redundante 4K",
-                        statusOn: "PGM + ISO Local + Nuvem",
-                        statusOff: "Aguardando Comando",
+                        label: "Gravação com Backup 4K",
+                        statusOn: "Cópia Local + Envio para Nuvem",
+                        statusOff: "Aguardando Início",
                       },
                     ].map((sub) => (
                       <div

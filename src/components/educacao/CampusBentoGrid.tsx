@@ -99,9 +99,9 @@ export function CampusBentoGrid() {
                   Salas de Aula Híbridas
                 </h3>
                 <p className="text-zinc-200 sm:text-zinc-300 text-sm sm:text-base font-normal sm:font-light leading-relaxed">
-                  O professor caminha livremente pela sala sem microfone preso na roupa e sem fios na mesa. Microfones
-                  discretos no teto captam até perguntas dos alunos do fundo, enquanto câmeras{" "}
-                  <strong className="text-white font-medium">VisionSuite</strong> acompanham quem fala sozinhas.
+                  O professor caminha livremente pela sala sem microfone preso na roupa e sem fios na mesa. A captação
+                  discreta alcança até as perguntas dos alunos do fundo, enquanto as câmeras inteligentes acompanham
+                  quem fala automaticamente.
                 </p>
               </div>
 
@@ -188,8 +188,8 @@ export function CampusBentoGrid() {
                   Salas Divisíveis Inteligentes
                 </h3>
                 <p className="text-zinc-200 sm:text-zinc-300/90 text-sm sm:text-base font-normal sm:font-light leading-relaxed">
-                  Vai juntar duas salas de pós-graduação ou MBA? Basta abrir a divisória: um sensor discreto avisa o
-                  sistema, que une o som e as telas automaticamente na mesma hora.
+                  Vai juntar duas salas de pós-graduação ou MBA? Basta abrir a divisória: o sistema reconhece a mudança
+                  na hora e une o som e as telas automaticamente, sem precisar chamar ninguém.
                 </p>
 
                 <div className="pt-5 mt-5 sm:pt-6 sm:mt-6 border-t border-white/[0.08] flex items-center gap-4 text-xs text-zinc-300 sm:text-zinc-400">

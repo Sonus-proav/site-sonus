@@ -108,7 +108,7 @@ const PlenaryBlueprint = memo(function PlenaryBlueprint() {
           <div className="w-32 h-32 md:w-40 md:h-40 bg-zinc-950 border border-blue-500/50 rounded-2xl flex flex-col items-center justify-center relative z-10 backdrop-blur-xl shadow-[0_0_30px_rgba(59,130,246,0.2)]">
              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(59,130,246,0.4)_0,transparent_70%)] animate-pulse rounded-2xl -z-10" />
              <Cpu className="text-blue-400 w-10 h-10 md:w-12 md:h-12 mb-2" style={{ filter: 'drop-shadow(0 0 10px rgba(59,130,246,0.8))' }} />
-             <span className="text-[10px] md:text-xs font-mono text-blue-300 font-bold tracking-wider">CORE 110f</span>
+             <span className="text-[10px] md:text-xs font-mono text-blue-300 font-bold tracking-wider">CENTRAL Q-SYS</span>
              
              {/* Status indicators */}
              <div className="absolute top-2 right-2 flex gap-1">
@@ -116,7 +116,7 @@ const PlenaryBlueprint = memo(function PlenaryBlueprint() {
                 <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse delay-75" />
              </div>
              <div className="absolute -bottom-6 text-[8px] md:text-[10px] text-blue-400 font-mono whitespace-nowrap opacity-70">
-                [AEC PROCESSING: ACTIVE]
+                [PROCESSAMENTO DE VOZ: ATIVO]
              </div>
           </div>
         </div>
@@ -155,9 +155,9 @@ const PlenaryBlueprint = memo(function PlenaryBlueprint() {
           {/* Terminal output */}
           <div className="absolute top-4 left-4 font-mono text-[8px] md:text-[10px] text-green-400">
              {">"} DETECTANDO VOZ...<br/>
-             {">"} CANAL_02: <span className="text-red-400">ON_AIR</span><br/>
-             {">"} FILA_FIFO: 01, 03<br/>
-             {">"} RF_INTERFERENCE: <span className="text-zinc-500">NONE</span>
+             {">"} MICROFONE 02: <span className="text-red-400">NO AR</span><br/>
+             {">"} FILA DE FALA: 01, 03<br/>
+             {">"} INTERFERÊNCIA: <span className="text-zinc-500">NENHUMA</span>
           </div>
         </div>
       )
@@ -900,9 +900,9 @@ return (
                   </div>
                   <ul className="space-y-6">
                     {[
-                      'Áudio e Vídeo digitais tráfegando via cabo de rede IP (Dante)', 
-                      'Captação direcional hiper-nítida e livre de interferências', 
-                      'Câmeras PTZ cortam sozinhas para quem está com o microfone aberto', 
+                      'Áudio e vídeo 100% digitais integrados pela própria rede do plenário', 
+                      'Captação de voz limpa, nítida e livre de interferências de celular ou rádio', 
+                      'Câmeras que acompanham e mostram automaticamente quem está com a palavra', 
                       'Painel integrado que emite a ata oficial assinada em PDF'
                     ].map((text, i) => (
                       <li key={i} className="flex gap-4 items-start text-zinc-200">
@@ -980,27 +980,27 @@ return (
         <AeoFaq faqs={[
           {
             question: "Como o sistema da Sonus ajuda na Transparência Pública?",
-            answer: "Nosso sistema integrado gera atas digitais assinadas automaticamente, com o registro criptografado de cada voto nominal e tempo de fala. Além disso, a transmissão para a TV Câmara e YouTube sai com qualidade broadcast (cortes automáticos via Auto-Track e áudio perfeito), garantindo total clareza para a população."
+            answer: "Nosso sistema integrado gera atas digitais assinadas automaticamente, registrando cada voto nominal e o tempo de fala com total segurança. Além disso, a transmissão para a TV Câmara e o YouTube sai com áudio limpo e câmeras que mostram automaticamente quem está falando, garantindo total clareza para a população."
           },
           {
             question: "Vocês auxiliam na elaboração do Termo de Referência (TR)?",
-            answer: "Sim. Nossos consultores de áudio e vídeo realizam o levantamento arquitetônico e entregam um projeto executivo detalhado. Este documento fornece as especificações técnicas rigorosas necessárias para garantir que o edital de licitação atraia apenas soluções profissionais, evitando equipamentos amadores."
+            answer: "Sim. Nossos consultores de áudio e vídeo fazem o levantamento completo do plenário e entregam um projeto executivo detalhado. Esse documento reúne os critérios técnicos necessários para que o edital atraia apenas soluções profissionais, evitando equipamentos amadores."
           },
           {
             question: "Quais tecnologias padrão da indústria a Sonus utiliza em plenários?",
-            answer: "Trabalhamos com o padrão ouro global: plataforma Q-SYS como cérebro de processamento, microfones Shure linha MXC (imunes a interferências 5G), distribuição de áudio digital via rede IP (Dante) e câmeras PTZ robóticas com enquadramento automático (Auto-Tracking) milissegundos após o acionamento do microfone."
+            answer: "Trabalhamos com o ecossistema Q-SYS integrado a sistemas digitais de padrão internacional, preparados para funcionar na rede do plenário sem interferências de celular ou 5G e com câmeras automáticas. Os equipamentos e a configuração exata são definidos sob medida no projeto executivo e no Termo de Referência, conforme a estrutura da sua Câmara."
           },
           {
             question: "Como funciona o suporte técnico e SLA para Câmaras Municipais?",
-            answer: "Operamos com monitoramento remoto 24/7 da saúde dos equipamentos (via Q-SYS Reflect). Isso nos permite identificar e resolver falhas preventivamente. Para órgãos públicos, estabelecemos um SLA (Acordo de Nível de Serviço) rigoroso para garantir que nenhuma sessão ordinária seja suspensa por problemas técnicos."
+            answer: "Operamos com monitoramento remoto 24/7 da saúde dos equipamentos via Q-SYS Reflect. Isso nos permite identificar e resolver falhas de forma preventiva. Para órgãos públicos, estabelecemos um acordo de atendimento (SLA) claro para garantir que nenhuma sessão ordinária seja interrompida por problemas técnicos."
           },
           {
             question: "É possível instalar o novo sistema sem interromper as sessões da Câmara?",
-            answer: "Sim, a logística de instalação 'turn-key' é planejada de forma cirúrgica. Executamos a migração tecnológica durante finais de semana, feriados ou no período de recesso parlamentar, garantindo que o cronograma legislativo permaneça intacto."
+            answer: "Sim. Planejamos toda a instalação para acontecer nos finais de semana, feriados ou durante o recesso parlamentar, garantindo que a rotina de sessões da Câmara continue sem nenhum atraso."
           },
           {
             question: "O sistema de votação eletrônica da Sonus pode ser gerenciado pela própria equipe da Câmara Municipal?",
-            answer: "Sim. A plataforma de gestão legislativa é acessível via navegador web e permite que qualquer servidor autorizado cadastre parlamentares, organize pautas e gere relatórios oficiais de votação nominal com assinatura digital SHA-256, sem necessidade de suporte técnico externo."
+            answer: "Sim. A plataforma é acessada pelo navegador e permite que qualquer servidor autorizado cadastre parlamentares, organize pautas e gere relatórios oficiais de votação nominal com assinatura digital validada, sem depender de suporte técnico externo."
           }
         ]} />
         <TestimonialSection testimonials={PUBLIC_SECTOR_TESTIMONIALS} />

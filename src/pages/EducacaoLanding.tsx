@@ -87,7 +87,7 @@ const educationFaqs = [
   {
     question: "O professor precisa usar microfone de lapela ou carregar equipamentos para dar aula híbrida?",
     answer:
-      "Não. Instalamos microfones discretos no teto que captam a voz do professor em qualquer ponto da sala (e também as perguntas dos alunos), enquanto as câmeras inteligentes acompanham quem está falando automaticamente. Sem pilhas acabando no meio da aula e sem fios sobre a mesa.",
+      "Não. Projetamos a sala para captar a voz do professor com clareza em qualquer ponto do ambiente — e também as perguntas dos alunos — enquanto as câmeras acompanham a aula automaticamente. Sem microfone preso na roupa, sem pilha acabando no meio da aula e sem fios sobre a mesa.",
   },
   {
     question: "Como isso diminui o trabalho da nossa equipe interna de TI?",
